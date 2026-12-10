@@ -251,6 +251,16 @@ function getDBConnection() {
         }
     } catch (Exception $e) {}
 
+    // Remplacement des mentions FREE BTP dans les témoignages
+    try {
+        $testFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'testimonials_brand_rmc_v1' LIMIT 1");
+        $testFlag->execute();
+        if ($testFlag->fetchColumn() !== '1') {
+            $pdo->exec("UPDATE testimonials SET comment = REPLACE(REPLACE(comment, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP'), company = REPLACE(REPLACE(company, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP')");
+            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('testimonials_brand_rmc_v1', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
+        }
+    } catch (Exception $e) {}
+
     return $pdo;
 }
 
