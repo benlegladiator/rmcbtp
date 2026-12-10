@@ -27,7 +27,7 @@ $siteLogoWhite = getVisualInfo($identityVisuals ?? getPageVisuals($pdo, 'identit
 							</div>
 						</div>
 						<p class="text-muted">
-							Entreprise de référence en BTP et Génie Civil, spécialisée dans la <strong>construction de bâtiments clés en main, les travaux publics, le gros œuvre et la rénovation</strong> au Cameroun et à l'international. Synergie directe avec <strong>SIMS Quincaillerie</strong> et <strong>SIMS Décor</strong>.
+							Entreprise de référence en BTP et Génie Civil, spécialisée dans la <strong>construction de bâtiments clés en main, les travaux publics, le gros œuvre et la rénovation</strong> au Cameroun et à l'international. Synergie directe avec <strong>SIMS Quincaillerie</strong> et <strong>Djomo Design</strong>.
 						</p>
 						<div class="mt-3">
 							<span class="badge badge-warning text-dark px-2 py-1 font-weight-bold">

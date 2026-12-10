@@ -1,12 +1,12 @@
 <?php
 $pageTitle = "À Propos de RMC BTP SARL | Notre Histoire, Vision & Réalisations";
-$pageDescription = "Découvrez RMC BTP SARL : créée en 2017 par ses cofondateurs Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue. Plus de 700 réalisations au Cameroun et à l'international.";
+$pageDescription = "Découvrez RMC BTP SARL : créée en 2017 par ses cofondateurs Djomo Toubiwou Jean Rodrigue, Fokou Macaire et Chyrac Tchokogoue. Plus de 70 réalisations au Cameroun et à l'international.";
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
 require_once __DIR__ . '/config/visuals_helper.php';
 
 $expYears = getSetting('stats_experience', '9');
-$totalProjects = getSetting('stats_projects', '700');
+$totalProjects = getSetting('stats_projects', '70');
 $satisfaction = getSetting('stats_satisfaction', '99');
 $equipments = getSetting('stats_equipments', '52');
 $managerName = getSetting('manager_name', 'M. Rodrigue DJOMO');
@@ -49,10 +49,10 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 				<span class="subheading text-primary font-weight-bold" style="letter-spacing: 2px;">NOTRE HISTOIRE & NOTRE VISION</span>
 				<h2 class="mb-4 font-weight-bold" style="font-size: 2.2rem;">Une Ambition Née en 2017</h2>
 				<p class="text-muted" style="line-height: 1.8;">
-					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue</strong> —, <strong>RMCBTP</strong> est née d'une ambition commune : développer des solutions novatrices et durables dans le secteur du bâtiment et des travaux publics, en plaçant la qualité, l'innovation technique et la satisfaction des clients au sommet de nos priorités.
+					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Djomo Toubiwou Jean Rodrigue, Fokou Macaire et Chyrac Tchokogoue</strong> —, <strong>RMCBTP</strong> est née d'une ambition commune : développer des solutions novatrices et durables dans le secteur du bâtiment et des travaux publics, en plaçant la qualité, l'innovation technique et la satisfaction des clients au sommet de nos priorités.
 				</p>
 				<p class="text-muted" style="line-height: 1.8;">
-					Au fil de son évolution, cette initiative s'est développée pour devenir la grande structure <strong>RMC BTP SARL</strong>, avec une vision résolument tournée vers l'expansion, la diversification des services (avec nos pôles intégrés <strong>SIMS Quincaillerie</strong> et <strong>SIMS Décor</strong>) et une ouverture affirmée à l'international.
+					Au fil de son évolution, cette initiative s'est développée pour devenir la grande structure <strong>RMC BTP SARL</strong>, avec une vision résolument tournée vers l'expansion, la diversification des services (avec nos pôles intégrés <strong>SIMS Quincaillerie</strong> et <strong>Djomo Design</strong>) et une ouverture affirmée à l'international.
 				</p>
 				<p class="text-muted" style="line-height: 1.8;">
 					Aujourd'hui, <strong>RMC BTP SARL</strong> propose des solutions clés en main d'excellence adaptées aux exigences des particuliers, des entreprises et des investisseurs de la diaspora, au Cameroun comme à l'étranger.
@@ -98,35 +98,35 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 		</div>
 
 		<div class="row justify-content-center">
-			<!-- Cofondateur 1 : CHYRAC TCHOKOGOUE -->
+			<!-- Cofondateur 1 (R) & Direction : DJOMO TOUBIWOU JEAN RODRIGUE -->
 			<div class="col-lg-4 col-md-6 ftco-animate mb-4">
-				<div class="staff bg-white rounded-xl shadow-sm overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #e2e8f0; border-radius: 18px;">
+				<div class="staff bg-white rounded-xl shadow overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 2px solid #0c2e60; border-radius: 18px;">
 					<div>
-						<!-- Photo Réelle Cofondateur Chyrac Tchokogoue -->
-						<div class="fondateur-photo-slot position-relative" style="height: 340px; background-image: url('<?= htmlspecialchars($founderChirac['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($founderChirac['focal']) ?>;">
+						<!-- Photo Officielle Djomo Toubiwou Jean Rodrigue -->
+						<div class="fondateur-photo-slot position-relative" style="height: 340px; background-image: url('<?= htmlspecialchars($founderRodrigue['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($founderRodrigue['focal']) ?>;">
 							<div class="position-absolute" style="top:0; left:0; right:0; bottom:0; background: linear-gradient(to top, rgba(12,46,96,0.85) 0%, rgba(0,0,0,0) 50%);"></div>
 							<div class="position-absolute" style="bottom: 15px; left: 20px;">
 								<span class="badge badge-warning text-dark font-weight-bold px-3 py-1 shadow-sm">
-									<i class="fa fa-handshake-o mr-1"></i> Initiative 2017
+									<i class="fa fa-star mr-1"></i> Cofondateur & Directeur Général
 								</span>
 							</div>
 						</div>
 						<div class="p-4 text-center">
-							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.3rem;">CHYRAC TCHOKOGOUE</h4>
-							<span class="text-primary font-weight-bold d-block mb-3" style="font-size: 0.95rem;">Cofondateur RMCBTP</span>
+							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.22rem;">DJOMO TOUBIWOU JEAN RODRIGUE</h4>
+							<span class="badge badge-light border text-primary font-weight-bold px-3 py-1 mb-3" style="font-size: 0.9rem;">Directeur Général</span>
 							<p class="text-muted small" style="line-height: 1.7;">
-								Acteur clé de la création de la vision originelle en 2017, engagé dans le développement d'infrastructures pérennes et la culture de la rigueur opérationnelle.
+								Pilote opérationnel et stratégique de <strong>RMC BTP SARL</strong>, articulant le gros œuvre, la centrale <strong>SIMS Quincaillerie</strong> et le pôle <strong>Djomo Design</strong> pour offrir des édifices clés en main.
 							</p>
 						</div>
 					</div>
 					<div class="p-3 bg-light border-top text-center d-flex justify-content-between align-items-center">
-						<small class="text-muted font-weight-bold"><i class="fa fa-check-circle text-success mr-1"></i> Pilier Fondateur</small>
-						<a href="tel:+237678296905" class="badge badge-primary px-2 py-1 text-white"><i class="fa fa-phone mr-1"></i> 678 29 69 05</a>
+						<small class="text-muted font-weight-bold"><i class="fa fa-shield text-primary mr-1"></i> Direction Générale</small>
+						<a href="tel:+237693909159" class="badge badge-primary px-2 py-1 text-white"><i class="fa fa-phone mr-1"></i> 693 90 91 59</a>
 					</div>
 				</div>
 			</div>
 
-			<!-- Cofondateur 2 : FOKOU MACAIRE -->
+			<!-- Cofondateur 2 (M) : FOKOU MACAIRE -->
 			<div class="col-lg-4 col-md-6 ftco-animate mb-4">
 				<div class="staff bg-white rounded-xl shadow-sm overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #e2e8f0; border-radius: 18px;">
 					<div>
@@ -154,30 +154,30 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 				</div>
 			</div>
 
-			<!-- Cofondateur 3 & Direction : DJOMO TOUBIWOU JEAN RODRIGUE (Mis en avant) -->
+			<!-- Cofondateur 3 (C) : CHYRAC TCHOKOGOUE -->
 			<div class="col-lg-4 col-md-6 ftco-animate mb-4">
-				<div class="staff bg-white rounded-xl shadow overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 2px solid #0c2e60; border-radius: 18px;">
+				<div class="staff bg-white rounded-xl shadow-sm overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #e2e8f0; border-radius: 18px;">
 					<div>
-						<!-- Photo Officielle Djomo Toubiwou Jean Rodrigue -->
-						<div class="fondateur-photo-slot position-relative" style="height: 340px; background-image: url('<?= htmlspecialchars($founderRodrigue['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($founderRodrigue['focal']) ?>;">
+						<!-- Photo Réelle Cofondateur Chyrac Tchokogoue -->
+						<div class="fondateur-photo-slot position-relative" style="height: 340px; background-image: url('<?= htmlspecialchars($founderChirac['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($founderChirac['focal']) ?>;">
 							<div class="position-absolute" style="top:0; left:0; right:0; bottom:0; background: linear-gradient(to top, rgba(12,46,96,0.85) 0%, rgba(0,0,0,0) 50%);"></div>
 							<div class="position-absolute" style="bottom: 15px; left: 20px;">
 								<span class="badge badge-warning text-dark font-weight-bold px-3 py-1 shadow-sm">
-									<i class="fa fa-star mr-1"></i> Cofondateur & Directeur Général
+									<i class="fa fa-handshake-o mr-1"></i> Initiative 2017
 								</span>
 							</div>
 						</div>
 						<div class="p-4 text-center">
-							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.22rem;">DJOMO TOUBIWOU JEAN RODRIGUE</h4>
-							<span class="badge badge-light border text-primary font-weight-bold px-3 py-1 mb-3" style="font-size: 0.9rem;">Directeur Général</span>
+							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.3rem;">CHYRAC TCHOKOGOUE</h4>
+							<span class="text-primary font-weight-bold d-block mb-3" style="font-size: 0.95rem;">Cofondateur RMCBTP</span>
 							<p class="text-muted small" style="line-height: 1.7;">
-								Pilote opérationnel et stratégique de <strong>RMC BTP SARL</strong>, articulant le gros œuvre, la centrale <strong>SIMS Quincaillerie</strong> et le pôle <strong>SIMS Décor</strong> pour offrir des édifices clés en main.
+								Acteur clé de la création de la vision originelle en 2017, engagé dans le développement d'infrastructures pérennes et la culture de la rigueur opérationnelle.
 							</p>
 						</div>
 					</div>
 					<div class="p-3 bg-light border-top text-center d-flex justify-content-between align-items-center">
-						<small class="text-muted font-weight-bold"><i class="fa fa-shield text-primary mr-1"></i> Direction Générale</small>
-						<a href="tel:+237693909159" class="badge badge-primary px-2 py-1 text-white"><i class="fa fa-phone mr-1"></i> 693 90 91 59</a>
+						<small class="text-muted font-weight-bold"><i class="fa fa-check-circle text-success mr-1"></i> Pilier Fondateur</small>
+						<a href="tel:+237678296905" class="badge badge-primary px-2 py-1 text-white"><i class="fa fa-phone mr-1"></i> 678 29 69 05</a>
 					</div>
 				</div>
 			</div>
@@ -327,7 +327,7 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 				<div class="bg-white p-4 rounded-xl shadow-sm text-center h-100" style="border: 1px solid #e2e8f0; border-radius: 16px;">
 					<div class="icon mb-3 text-primary" style="font-size: 40px;"><i class="fa fa-cubes"></i></div>
 					<h4 class="font-weight-bold mb-3">Synergie Intégrée 360°</h4>
-					<p class="text-muted small">De l'étude de structure à l'approvisionnement direct via SIMS Quincaillerie et aux finitions de luxe avec SIMS Décor, vos chantiers avancent sans intermédiaire.</p>
+					<p class="text-muted small">De l'étude de structure à l'approvisionnement direct via SIMS Quincaillerie et aux finitions de luxe avec Djomo Design, vos chantiers avancent sans intermédiaire.</p>
 				</div>
 			</div>
 			<div class="col-md-4 ftco-animate mb-4">

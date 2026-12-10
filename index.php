@@ -125,7 +125,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 									<span class="text-gradient-gold">Durables, Puissants & Modernes</span>
 								</h1>
 								<p class="mb-5 text-white-50 lead" style="max-width: 780px; font-size: 1.15rem; line-height: 1.7;">
-									Depuis 2017, <strong><?= htmlspecialchars($companyName) ?></strong> combine rigueur d'ingénierie, approvisionnement direct avec SIMS Quincaillerie et finitions de prestige avec SIMS Décor pour concrétiser vos plus grands projets clés en main.
+									Depuis 2017, <strong><?= htmlspecialchars($companyName) ?></strong> combine rigueur d'ingénierie, approvisionnement direct avec SIMS Quincaillerie et finitions de prestige avec Djomo Design pour concrétiser vos plus grands projets clés en main.
 								</p>
 								<div class="d-flex flex-wrap gap-3">
 									<a href="contact.php?type=devis" class="btn btn-gold-glow mr-3 mb-2">
@@ -179,7 +179,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 			</section>
 		</div>
 
-		<!-- SLIDE 3 : Finitions & Clés en main RMC BTP (SIMS Décor & Quincaillerie) -->
+		<!-- SLIDE 3 : Finitions & Clés en main RMC BTP (Djomo Design & Quincaillerie) -->
 		<div class="carousel-item">
 			<section class="hero-wrap js-fullheight kenburns-slide">
 				<div class="kenburns-bg" style="background-image: url('<?= htmlspecialchars($hero3['url']) ?>'); background-position: <?= htmlspecialchars($hero3['focal']) ?> !important;"></div>
@@ -262,7 +262,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 						<i class="fa fa-paint-roller"></i>
 					</div>
 					<div>
-						<div class="font-weight-bold text-dark" style="font-size: 13.5px; line-height: 1.25;">SIMS Décor Prestige</div>
+						<div class="font-weight-bold text-dark" style="font-size: 13.5px; line-height: 1.25;">Djomo Design Prestige</div>
 						<small class="text-muted" style="font-size: 11px;">Staff moderne & marbrerie de luxe</small>
 					</div>
 				</div>
@@ -796,7 +796,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 				</div>
 			</div>
 
-			<!-- Pôle 3 : SIMS DÉCOR (Finitions Haut Standing) -->
+			<!-- Pôle 3 : DJOMO DESIGN (Finitions Haut Standing) -->
 			<div class="col-lg-4 col-md-6 d-flex ftco-animate">
 				<div class="rmc-hub-card w-100">
 					<div>
@@ -807,7 +807,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 							<span class="rmc-hub-badge">PÔLE 03 • FINITIONS PRESTIGE</span>
 						</div>
 
-						<h3 class="rmc-hub-title">SIMS Décor</h3>
+						<h3 class="rmc-hub-title">Djomo Design</h3>
 						<p class="rmc-hub-desc">
 							L'art de sublimer votre espace : carrelages grands formats, staff moderne avec éclairage LED indirect, peintures décoratives et menuiseries sur-mesure.
 						</p>
@@ -848,7 +848,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 				<span class="subheading text-primary font-weight-bold" style="letter-spacing: 2px;">NOTRE HISTOIRE & NOTRE AMBITION</span>
 				<h2 class="mb-4 font-weight-bold" style="font-size: 2.3rem;">Construire Aujourd'hui les Solutions de Demain</h2>
 				<p class="text-muted lead">
-					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue</strong> —, <strong>RMC BTP SARL</strong> est née d'une ambition commune : concevoir des ouvrages pérennes au Cameroun et à l'international avec rigueur et innovation.
+					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Djomo Toubiwou Jean Rodrigue, Fokou Macaire et Chyrac Tchokogoue</strong> —, <strong>RMC BTP SARL</strong> est née d'une ambition commune : concevoir des ouvrages pérennes au Cameroun et à l'international avec rigueur et innovation.
 				</p>
 			</div>
 		</div>
@@ -877,9 +877,9 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 			</div>
 			<div class="col-md-6 pl-md-5 ftco-animate mt-4 mt-md-0">
 				<span class="badge badge-primary px-3 py-1 mb-2 font-weight-bold">Leadership & Écosystème Intégré</span>
-				<h3 class="font-weight-bold mb-3" style="font-size: 1.8rem;">Plus de 700 Réalisations & Une Présence dans 64 Pays</h3>
+				<h3 class="font-weight-bold mb-3" style="font-size: 1.8rem;">Plus de 70 Réalisations & Une Présence dans 64 Pays</h3>
 				<p class="text-muted" style="line-height: 1.8;">
-					Sous la direction de <strong>M. Rodrigue DJOMO</strong>, notre groupe articule l'ingénierie de construction, l'approvisionnement direct en matériaux certifiés via <strong>SIMS Quincaillerie</strong> et les finitions d'intérieur de prestige avec <strong>SIMS Décor</strong>.
+					Sous la direction de <strong>M. Rodrigue DJOMO</strong>, notre groupe articule l'ingénierie de construction, l'approvisionnement direct en matériaux certifiés via <strong>SIMS Quincaillerie</strong> et les finitions d'intérieur de prestige avec <strong>Djomo Design</strong>.
 				</p>
 				<p class="text-muted" style="line-height: 1.8;">
 					Fort de <strong>52 chantiers à l'international</strong> et d'un réseau actif dans plus de <strong>64 pays partenaires</strong>, nous offrons un accompagnement clés en main sécurisé aux particuliers, promoteurs et membres de la diaspora camerounaise.
@@ -893,7 +893,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 				<ul class="list-unstyled mb-4">
 					<li class="mb-3 d-flex align-items-start">
 						<i class="fa fa-check-circle text-primary mt-1 mr-3" style="font-size: 18px;"></i>
-						<span><strong>Initiative Fondatrice 2017 :</strong> Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue unis pour l'excellence BTP.</span>
+						<span><strong>Initiative Fondatrice 2017 :</strong> Djomo Toubiwou Jean Rodrigue, Fokou Macaire et Chyrac Tchokogoue unis pour l'excellence BTP.</span>
 					</li>
 					<li class="mb-3 d-flex align-items-start">
 						<i class="fa fa-check-circle text-primary mt-1 mr-3" style="font-size: 18px;"></i>
@@ -1220,7 +1220,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 				</div>
 			</div>
 
-			<!-- PÔLE 3 : SIMS DECOR -->
+			<!-- PÔLE 3 : DJOMO DESIGN -->
 			<div class="col-lg-4 col-md-6 mb-4 ftco-animate">
 				<div class="card h-100 border-0 shadow-lg position-relative overflow-hidden" data-3d-tilt style="border-radius: 18px; transition: transform 0.3s ease;">
 					<div style="height: 220px; background-image: url('<?= htmlspecialchars($ecoDecor['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($ecoDecor['focal']) ?>; position: relative;">
@@ -1231,13 +1231,13 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 					</div>
 					<div class="card-body p-4 d-flex flex-column justify-content-between">
 						<div>
-							<h3 class="font-weight-bold mb-2" style="color: #0f172a; font-size: 1.5rem;">SIMS DECOR</h3>
+							<h3 class="font-weight-bold mb-2" style="color: #0f172a; font-size: 1.5rem;">DJOMO DESIGN</h3>
 							<p class="text-success font-weight-bold small mb-3">Architecture d'Intérieur & Finitions de Luxe</p>
 							<p class="text-muted small">
 								Sublimez votre villa ou duplex : plafonds décoratifs en staff avec gorges lumineuses LED, revêtements marbre et carrelage grand format, peinture haut de gamme et sanitaires design.
 							</p>
 						</div>
-						<a href="contact.php?service=SIMS+Decor" class="btn btn-dark btn-block font-weight-bold py-2 mt-3" style="border-radius: 8px;">
+						<a href="contact.php?service=Djomo+Design" class="btn btn-dark btn-block font-weight-bold py-2 mt-3" style="border-radius: 8px;">
 							Découvrir les Finitions <i class="fa fa-arrow-right ml-1"></i>
 						</a>
 					</div>

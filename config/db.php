@@ -208,6 +208,16 @@ function getDBConnection() {
         }
     } catch (Exception $e) {}
 
+    // Correction unique du compteur stats_projects de 700 à 70
+    try {
+        $statFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'stats_projects_70_fixed' LIMIT 1");
+        $statFlag->execute();
+        if ($statFlag->fetchColumn() !== '1') {
+            $pdo->prepare("UPDATE settings SET setting_value = '70' WHERE setting_key = 'stats_projects' AND setting_value = '700'")->execute();
+            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('stats_projects_70_fixed', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
+        }
+    } catch (Exception $e) {}
+
     return $pdo;
 }
 

@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "Nos Métiers & Services BTP | RMC BTP SARL";
-$pageDescription = "Catalogue des prestations de RMC BTP SARL : Gros œuvre, Clés en main, Second œuvre, Rénovation, Études techniques et Approvisionnement direct avec SIMS Quincaillerie et SIMS Décor.";
+$pageDescription = "Catalogue des prestations de RMC BTP SARL : Gros œuvre, Clés en main, Second œuvre, Rénovation, Études techniques et Approvisionnement direct avec SIMS Quincaillerie et Djomo Design.";
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
 require_once __DIR__ . '/config/visuals_helper.php';

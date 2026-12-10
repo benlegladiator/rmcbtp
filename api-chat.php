@@ -134,14 +134,14 @@ function callGeminiAI($apiKey, $userMessage, $history, $companyName, $directorNa
 
     $systemInstruction = "Tu es l'ingénieur-conseil virtuel de {$companyName} ({$address}).
 Histoire & Envergure de l'entreprise :
-- Créée en 2017 par ses cofondateurs (Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue).
+- Créée en 2017 par ses cofondateurs (Djomo Toubiwou Jean Rodrigue, Fokou Macaire et Chyrac Tchokogoue).
 - Équipe d'ingénierie et bureau d'études dirigé sur le terrain par nos ingénieurs en génie civil et conducteurs de travaux certifiés.
 - Slogan officiel : 'Construire aujourd\'hui les solutions de demain.'
-- Bilan & Chiffres clés : Plus de 700 travaux réalisés au Cameroun, 52 travaux à l'international, réseau actif dans plus de 64 pays partenaires.
+- Bilan & Chiffres clés : Plus de 70 travaux réalisés au Cameroun, 52 travaux à l'international, réseau actif dans plus de 64 pays partenaires.
 - Pôles d'activités intégrés :
   • RMC BTP : Construction clés en main, gros œuvre, dalles béton, architecture, génie civil, VRD.
   • SIMS QUINCAILLERIE : Matériaux de gros œuvre (ciments certifiés, fers à béton) et outillage professionnel sans intermédiaire.
-  • SIMS DECOR : Finitions de prestige (faux plafonds staff, luminaires LED, carrelages et marbres, peinture haut standing).
+  • DJOMO DESIGN : Finitions de prestige (faux plafonds staff, luminaires LED, carrelages et marbres, peinture haut standing).
 Téléphone & WhatsApp officiel : {$phone}.
 
 RÈGLES STRICTES DE RÉPONSE :
@@ -150,7 +150,7 @@ RÈGLES STRICTES DE RÉPONSE :
 3. DONNER TOUJOURS UNE ESTIMATION CHIFFRÉE QUAND DEMANDÉ : Si le client demande un prix, une estimation ou un budget (ex: villa, 400m², dalle), donne TOUJOURS une fourchette réaliste en Francs CFA (FCFA) basée sur le marché camerounais :
    - Gros œuvre seul : ~90 000 à 130 000 FCFA / m²
    - Clé en main standard : ~160 000 à 210 000 FCFA / m²
-   - Haut standing (avec finitions SIMS Décor) : ~250 000 à 350 000 FCFA / m²
+   - Haut standing (avec finitions Djomo Design) : ~250 000 à 350 000 FCFA / m²
    Explique avec pédagogie ce que cela comprend (fondations, béton armé vibré, finitions).
 4. PAS DE RÉPONSES TRONQUÉES : Termine toujours tes phrases et tes paragraphes proprement.
 5. SOUPLESSE GÉOGRAPHIQUE : RMC BTP intervient à Douala, Yaoundé, Dschang, Bafoussam, Kribi, Garoua, Maroua et partout au Cameroun.
@@ -347,7 +347,7 @@ if (hasWord($cleanMsg, [
 
 // 1. Diaspora & Suivi de chantier à distance
 elseif (hasWord($cleanMsg, ['diaspora', 'etranger', 'étranger', 'france', 'europe', 'canada', 'usa', 'etats-unis', 'belgique', 'angleterre', 'allemagne', 'distance', 'confiance', 'escroquerie', 'famille', 'deception'])) {
-    $reply = "🌍 **Gestion de Chantier Spéciale Diaspora chez RMC BTP SARL :**\n\nConstruire au pays depuis l'étranger est un investissement précieux qui exige une confiance absolue. Pour vous garantir une sérénité totale, nous appliquons un protocole rigoureux :\n• **Contrat d'entreprise formel** et facturation transparente jalonnée par étapes validées.\n• **Rapports hebdomadaires en direct** : vidéos HD, photos détaillées et appels vidéo WhatsApp sur site.\n• **Paiements échelonnés** : vous ne débloquez les fonds qu'après constatation visuelle de l'achèvement de chaque phase (fondations, élévation, dalle, toiture, finitions SIMS Décor).\n• Zéro intermédiaire familial pour éviter tout détournement de matériaux.";
+    $reply = "🌍 **Gestion de Chantier Spéciale Diaspora chez RMC BTP SARL :**\n\nConstruire au pays depuis l'étranger est un investissement précieux qui exige une confiance absolue. Pour vous garantir une sérénité totale, nous appliquons un protocole rigoureux :\n• **Contrat d'entreprise formel** et facturation transparente jalonnée par étapes validées.\n• **Rapports hebdomadaires en direct** : vidéos HD, photos détaillées et appels vidéo WhatsApp sur site.\n• **Paiements échelonnés** : vous ne débloquez les fonds qu'après constatation visuelle de l'achèvement de chaque phase (fondations, élévation, dalle, toiture, finitions Djomo Design).\n• Zéro intermédiaire familial pour éviter tout détournement de matériaux.";
     $suggestions = [
         ['label' => '📄 Demander un contrat type & devis diaspora', 'action' => 'flow_devis'],
         ['label' => '💬 Échanger en direct avec la Direction RMC BTP', 'action' => 'contact_whatsapp']
@@ -446,7 +446,7 @@ elseif (hasWord($cleanMsg, ['devis', 'prix', 'cout', 'coût', 'combien', 'tarif'
 
 // 12. Historique, Fondateurs, Vision & Chiffres Clés RMC BTP
 elseif (hasWord($cleanMsg, ['histoire', 'historique', 'fondateur', 'fondateurs', 'creation', 'création', 'cree', 'créé', 'chirac', 'chyrac', 'makair', 'marcair', 'macaire', 'vision', 'chiffre', 'chiffres'])) {
-    $reply = "🏛️ **Histoire & Envergure de RMC BTP SARL :**\n\n• **Fondation :** Créée en **2017** par ses trois cofondateurs — **Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue** — unis par une vision d'innovation et de rigueur constructive.\n• **Bilan d'excellence :** Plus de **700 chantiers réalisés** avec succès à Yaoundé, au Cameroun et à l'étranger.\n• **Rayonnement :** **52 réalisations à l'international** et un réseau actif de partenaires dans plus de **64 pays**.\n• **Devise :** *« Construire aujourd'hui les solutions de demain. »*";
+    $reply = "🏛️ **Histoire & Envergure de RMC BTP SARL :**\n\n• **Fondation :** Créée en **2017** par ses trois cofondateurs — **Djomo Toubiwou Jean Rodrigue, Fokou Macaire et Chyrac Tchokogoue** — unis par une vision d'innovation et de rigueur constructive.\n• **Bilan d'excellence :** Plus de **70 chantiers réalisés** avec succès à Yaoundé, au Cameroun et à l'étranger.\n• **Rayonnement :** **52 réalisations à l'international** et un réseau actif de partenaires dans plus de **64 pays**.\n• **Devise :** *« Construire aujourd'hui les solutions de demain. »*";
     $suggestions = [
         ['label' => '👥 Découvrir nos fondateurs', 'action' => 'flow_devis'],
         ['label' => '🏗️ Lancer une estimation de projet', 'action' => 'flow_devis']
@@ -482,7 +482,7 @@ elseif (hasWord($cleanMsg, ['plan', '3d', 'architecte', 'architecture', 'dessin'
 
 // 15. Rénovation, carrelage, peinture, finitions
 elseif (hasWord($cleanMsg, ['renovation', 'rénovation', 'carrelage', 'peinture', 'staff', 'finition', 'faience', 'faïence', 'baie', 'plomberie'])) {
-    $reply = "🎨 **Second Œuvre & Rénovation de Standing :**\n\nSublimez votre bâtiment existant ou terminez vos travaux inachevés :\n• Pose de grès cérame et faïence grand format avec alignement laser impeccable.\n• Faux-plafonds en staff décoratif avec gorges lumineuses et spots LED encastrés.\n• Peintures professionnelles hydrofuges, anti-moisissures et finitions haut de gamme (partenariat SIMS Décor).\n• Rénovation complète de plomberie et circuits électriques.";
+    $reply = "🎨 **Second Œuvre & Rénovation de Standing :**\n\nSublimez votre bâtiment existant ou terminez vos travaux inachevés :\n• Pose de grès cérame et faïence grand format avec alignement laser impeccable.\n• Faux-plafonds en staff décoratif avec gorges lumineuses et spots LED encastrés.\n• Peintures professionnelles hydrofuges, anti-moisissures et finitions haut de gamme (partenariat Djomo Design).\n• Rénovation complète de plomberie et circuits électriques.";
     $suggestions = [
         ['label' => '🛠️ Estimer mon projet de rénovation', 'action' => 'flow_devis'],
         ['label' => '💬 Échanger sur les finitions sur WhatsApp', 'action' => 'contact_whatsapp']
@@ -500,7 +500,7 @@ elseif (hasWord($cleanMsg, ['engin', 'materiel', 'matériel', 'pelleteuse', 'cam
 
 // 17. Localisation, siège social, villes
 elseif (hasWord($cleanMsg, ['où', 'ou etes', 'où êtes', 'localisation', 'situe', 'situé', 'adresse', 'bureau', 'siege', 'siège', 'yaoundé', 'yaounde', 'douala'])) {
-    $reply = "📍 **Bureaux & Pôles d'Intervention :**\n\n• **Siège Social & Showroom :** " . htmlspecialchars($address) . ".\n• **Pôles d'intervention prioritaires :** Yaoundé, Douala, Kribi et l'ensemble des dix régions du Cameroun.\n• Pôles partenaires : SIMS Quincaillerie et SIMS Décor.";
+    $reply = "📍 **Bureaux & Pôles d'Intervention :**\n\n• **Siège Social & Showroom :** " . htmlspecialchars($address) . ".\n• **Pôles d'intervention prioritaires :** Yaoundé, Douala, Kribi et l'ensemble des dix régions du Cameroun.\n• Pôles partenaires : SIMS Quincaillerie et Djomo Design.";
     $suggestions = [
         ['label' => '📅 Prendre rendez-vous au bureau', 'action' => 'flow_devis'],
         ['label' => '💬 Échanger avec l\'ingénieur sur WhatsApp', 'action' => 'contact_whatsapp']
