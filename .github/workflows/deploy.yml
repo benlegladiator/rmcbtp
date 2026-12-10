@@ -14,27 +14,34 @@ jobs:
         uses: actions/checkout@v4
 
       - name: 🚀 Synchronisation SFTP vers Hostinger Production
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.HOSTINGER_HOST || '147.93.42.200' }}
-          username: ${{ secrets.HOSTINGER_USER || 'u864783662' }}
-          password: ${{ secrets.HOSTINGER_PASSWORD || secrets.FTP_PASSWORD }}
-          port: 65002
-          protocol: sftp
-          server-dir: /home/u864783662/domains/rmcbtpsarl.com/public_html/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            README.md
-            *.sql
-            **/*.sql
-            *.sqlite
-            **/*.sqlite
-            *.log
-            **/*.log
-            *.csv
-            **/*.csv
-            scratch/**
-            uploads/**
-            secretaire/backups/**
-            securite/backups/**
+        env:
+          SFTP_HOST: ${{ secrets.HOSTINGER_HOST || '147.93.42.200' }}
+          SFTP_USER: ${{ secrets.HOSTINGER_USER || 'u864783662' }}
+          SFTP_PASS: ${{ secrets.HOSTINGER_PASSWORD || secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASS" ]; then
+            echo "❌ Erreur : Le secret GitHub HOSTINGER_PASSWORD (ou FTP_PASSWORD) est vide."
+            exit 1
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          lftp -u "$SFTP_USER","$SFTP_PASS" -p 65002 "sftp://$SFTP_HOST" << 'EOF'
+          set sftp:auto-confirm yes
+          set net:max-retries 3
+          set net:timeout 30
+          mirror -R --verbose --parallel=4 \
+            --exclude-glob ".git*" \
+            --exclude-glob ".git*/**" \
+            --exclude-glob ".github/**" \
+            --exclude-glob "README.md" \
+            --exclude-glob "*.sql" \
+            --exclude-glob "*.sqlite" \
+            --exclude-glob "*.log" \
+            --exclude-glob "*.csv" \
+            --exclude-glob "scratch/**" \
+            --exclude-glob "uploads/**" \
+            --exclude-glob "secretaire/backups/**" \
+            --exclude-glob "securite/backups/**" \
+            ./ /home/u864783662/domains/rmcbtpsarl.com/public_html/
+          quit
+          EOF
