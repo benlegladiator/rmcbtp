@@ -556,15 +556,31 @@ function getVisualInfo($pageVisuals, $sectionKey, $defaultUrl = '', $defaultFoca
     if (isset($pageVisuals[$sectionKey]) && !empty($pageVisuals[$sectionKey]['image_url'])) {
         $rawUrl = $pageVisuals[$sectionKey]['image_url'];
         $cleanUrl = preg_replace('/\?.*$/', '', $rawUrl);
+        $isRemote = preg_match('/^https?:\/\//i', $cleanUrl);
         $fullPath = __DIR__ . '/../' . ltrim($cleanUrl, '/');
-        $ver = file_exists($fullPath) ? filemtime($fullPath) : (!empty($pageVisuals[$sectionKey]['updated_at']) ? strtotime($pageVisuals[$sectionKey]['updated_at']) : time());
-        
-        return [
-            'url' => $cleanUrl . '?v=' . $ver,
-            'raw_url' => $cleanUrl,
-            'focal' => $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal,
-            'title' => $pageVisuals[$sectionKey]['title'] ?? ''
-        ];
+
+        // Si le fichier local (ex: uploads/visuals/...) n'existe pas sur ce serveur, basculer sur l'image par défaut
+        if ($isRemote || file_exists($fullPath)) {
+            $ver = $isRemote ? 1 : filemtime($fullPath);
+            return [
+                'url' => $isRemote ? $cleanUrl : ($cleanUrl . '?v=' . $ver),
+                'raw_url' => $cleanUrl,
+                'focal' => $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal,
+                'title' => $pageVisuals[$sectionKey]['title'] ?? ''
+            ];
+        }
+
+        // Fallback sur default_url stocké en BDD si disponible et présent sur le disque
+        $dbDefault = preg_replace('/\?.*$/', '', (string)($pageVisuals[$sectionKey]['default_url'] ?? ''));
+        if ($dbDefault !== '' && file_exists(__DIR__ . '/../' . ltrim($dbDefault, '/'))) {
+            $ver = filemtime(__DIR__ . '/../' . ltrim($dbDefault, '/'));
+            return [
+                'url' => $dbDefault . '?v=' . $ver,
+                'raw_url' => $dbDefault,
+                'focal' => $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal,
+                'title' => $pageVisuals[$sectionKey]['title'] ?? ''
+            ];
+        }
     }
     
     $cleanDefault = preg_replace('/\?.*$/', '', $defaultUrl);
