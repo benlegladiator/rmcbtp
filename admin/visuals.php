@@ -569,7 +569,8 @@ try {
                         <?php 
                           $imgRaw = ltrim(preg_replace('/\?.*$/', '', (string)($item['image_url'] ?? '')), '/');
                           $fullPath = __DIR__ . '/../' . $imgRaw;
-                          if (empty($imgRaw) || !file_exists($fullPath)) {
+                          $isMissingOnDisk = (!empty($imgRaw) && !preg_match('/^https?:\/\//i', $imgRaw) && !file_exists($fullPath));
+                          if (empty($imgRaw) || $isMissingOnDisk) {
                               $defRaw = ltrim(preg_replace('/\?.*$/', '', (string)($item['default_url'] ?? '')), '/');
                               if (!empty($defRaw) && file_exists(__DIR__ . '/../' . $defRaw)) {
                                   $imgRaw = $defRaw;
@@ -583,6 +584,11 @@ try {
                           $imgVersion = file_exists($fullPath) ? filemtime($fullPath) : (!empty($item['updated_at']) ? strtotime($item['updated_at']) : 1);
                           $focal = !empty($item['focal_point']) ? $item['focal_point'] : 'center top';
                         ?>
+                        <?php if ($isMissingOnDisk): ?>
+                          <div class="position-absolute px-2 py-1 text-white font-weight-bold" style="bottom: 8px; left: 8px; right: 8px; z-index: 5; background: rgba(217, 119, 6, 0.92); border-radius: 6px; font-size: 11px;">
+                            <i class="fa fa-exclamation-triangle mr-1"></i> Fichier absent sur ce serveur — Re-téléversez l'image ici.
+                          </div>
+                        <?php endif; ?>
                         <img src="<?php echo htmlspecialchars((string)$imgSrc); ?>?v=<?php echo $imgVersion; ?>" 
                              alt="<?php echo htmlspecialchars((string)($item['title'] ?? 'Visuel')); ?>"
                              id="preview_img_<?php echo $item['id']; ?>"

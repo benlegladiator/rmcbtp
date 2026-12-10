@@ -81,7 +81,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 <!-- ========================================================================
      1. HERO BANNER CINÉMATIQUE HAUT DE GAMME (EFFET KEN BURNS & ROTATION)
      ======================================================================== -->
-<div id="heroHomeCarousel" class="carousel slide carousel-fade position-relative overflow-hidden" data-ride="carousel" data-interval="7500">
+<div id="heroHomeCarousel" class="carousel slide carousel-fade position-relative overflow-hidden" data-ride="carousel" data-interval="4500">
 	<!-- Canvas 3D Interactif : Maillage de Structure & Poutres BTP en Fil de Fer Réactif -->
 	<canvas id="feeHero3DCanvas"></canvas>
 
