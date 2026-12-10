@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_bulk_gallery']
         $totalFiles = count($_FILES['gallery_photos']['name']);
         $added = 0;
         $failed = 0;
-        $insStmt = $pdo->prepare("INSERT INTO worksite_gallery (image_url, title, category, description, sort_order, is_active) VALUES (?, ?, ?, ?, ?, 1)");
+        $insStmt = $pdo->prepare("INSERT INTO worksite_gallery (image_url, media_type, title, category, description, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, 1)");
 
         for ($i = 0; $i < $totalFiles; $i++) {
             $err = $_FILES['gallery_photos']['error'][$i] ?? UPLOAD_ERR_NO_FILE;
@@ -34,17 +34,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_bulk_gallery']
             if ($err === UPLOAD_ERR_OK) {
                 $origName = (string)$_FILES['gallery_photos']['name'][$i];
                 $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
-                if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
-                    $fileName = 'gal_' . date('Ymd_His') . '_' . $i . '_' . mt_rand(100, 999) . '.' . $ext;
+                $isImg = in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true);
+                $isVid = in_array($ext, ['mp4', 'webm', 'mov', 'm4v'], true);
+                if ($isImg || $isVid) {
+                    $mediaType = $isVid ? 'video' : 'image';
+                    $fileName = ($isVid ? 'vid_' : 'gal_') . date('Ymd_His') . '_' . $i . '_' . mt_rand(100, 999) . '.' . $ext;
                     $dest = $upDir . $fileName;
                     if (@move_uploaded_file($_FILES['gallery_photos']['tmp_name'][$i], $dest)) {
                         @chmod($dest, 0644);
                         $itemTitle = $titlePrefix !== ''
                             ? ($totalFiles > 1 ? $titlePrefix . ' #' . ($added + 1) : $titlePrefix)
                             : ('Chantier ' . $category . ' — ' . date('d/m/Y'));
-                        $itemDesc = $description !== '' ? $description : "Suivi photo d'avancement sur chantier.";
+                        $itemDesc = $description !== '' ? $description : ($isVid ? "Courte vidéo d'avancement sur chantier." : "Suivi photo d'avancement sur chantier.");
                         $sortOrder = $putFirst ? 0 : 500;
-                        $insStmt->execute(['uploads/galerie/' . $fileName, $itemTitle, $category, $itemDesc, $sortOrder]);
+                        $insStmt->execute(['uploads/galerie/' . $fileName, $mediaType, $itemTitle, $category, $itemDesc, $sortOrder]);
                         $added++;
                     } else {
                         $failed++;
@@ -58,11 +61,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_bulk_gallery']
         }
 
         if ($added > 0) {
-            $success = "$added photo(s) ajoutée(s) à la galerie avec succès" . ($failed > 0 ? " ($failed ignorée(s))." : ".");
+            $success = "$added média(s) (photos/vidéos) ajouté(s) à la galerie avec succès" . ($failed > 0 ? " ($failed ignoré(s))." : ".");
         } elseif ($failed > 0) {
-            $error = "Impossible d'enregistrer les fichiers sélectionnés ($failed échec(s)). Vérifiez le format (JPG, PNG, WEBP) et les permissions de uploads/galerie/.";
+            $error = "Impossible d'enregistrer les fichiers sélectionnés ($failed échec(s)). Formats acceptés : JPG, PNG, WEBP, MP4, WEBM, MOV (max 64 Mo).";
         } else {
-            $error = "Veuillez sélectionner au moins une photo.";
+            $error = "Veuillez sélectionner au moins une photo ou vidéo.";
         }
     }
 }
@@ -146,9 +149,9 @@ require_once __DIR__ . '/header.php';
         <input type="hidden" name="upload_bulk_gallery" value="1">
         <div class="row">
           <div class="col-md-4 mb-3">
-            <label class="font-weight-bold small">Sélectionner les photos (1 ou plusieurs) *</label>
-            <input type="file" name="gallery_photos[]" class="form-control-file border p-2 rounded bg-light" accept="image/*" multiple required>
-            <small class="text-muted">JPG, PNG, WEBP. Vous pouvez sélectionner 10, 20 ou 50 photos d'un coup.</small>
+            <label class="font-weight-bold small">Sélectionner photos ou courtes vidéos *</label>
+            <input type="file" name="gallery_photos[]" class="form-control-file border p-2 rounded bg-light" accept="image/*,video/mp4,video/webm,video/quicktime" multiple required>
+            <small class="text-muted">JPG, PNG, WEBP ou courtes vidéos MP4, WEBM, MOV (sélection multiple possible).</small>
           </div>
           <div class="col-md-3 mb-3">
             <label class="font-weight-bold small">Catégorie</label>
@@ -190,16 +193,21 @@ require_once __DIR__ . '/header.php';
     <?php foreach ($photos as $item):
       $imgRel = $item['clean_url'] ?? ltrim((string)$item['image_url'], '/');
       $isUploaded = (strpos($imgRel, 'uploads/') === 0);
+      $isVideo = (($item['media_type'] ?? 'image') === 'video');
     ?>
       <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
         <div class="card h-100 border-0 shadow-sm" style="border-radius: 12px; overflow: hidden;">
           <div style="height: 190px; position: relative; background: #0f172a;">
-            <img src="../<?= htmlspecialchars($imgRel) ?>?v=<?= @filemtime(__DIR__ . '/../' . $imgRel) ?: 1 ?>"
-                 alt="<?= htmlspecialchars($item['title']) ?>"
-                 loading="lazy"
-                 style="width: 100%; height: 100%; object-fit: cover; object-position: center top;">
-            <span class="badge <?= $isUploaded ? 'badge-success' : 'badge-secondary' ?> position-absolute" style="top: 10px; left: 10px;">
-              <?= $isUploaded ? 'Ajout Admin' : 'Base Site' ?>
+            <?php if ($isVideo): ?>
+              <video src="../<?= htmlspecialchars($imgRel) ?>?v=<?= @filemtime(__DIR__ . '/../' . $imgRel) ?: 1 ?>" muted playsinline controls preload="metadata" style="width: 100%; height: 100%; object-fit: cover;"></video>
+            <?php else: ?>
+              <img src="../<?= htmlspecialchars($imgRel) ?>?v=<?= @filemtime(__DIR__ . '/../' . $imgRel) ?: 1 ?>"
+                   alt="<?= htmlspecialchars($item['title']) ?>"
+                   loading="lazy"
+                   style="width: 100%; height: 100%; object-fit: cover; object-position: center top;">
+            <?php endif; ?>
+            <span class="badge <?= $isVideo ? 'badge-danger' : ($isUploaded ? 'badge-success' : 'badge-secondary') ?> position-absolute" style="top: 10px; left: 10px;">
+              <?= $isVideo ? 'Vidéo' : ($isUploaded ? 'Ajout Admin' : 'Base Site') ?>
             </span>
             <span class="badge badge-dark position-absolute" style="top: 10px; right: 10px;">
               Ordre: <?= (int)$item['sort_order'] ?>

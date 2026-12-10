@@ -53,18 +53,27 @@ foreach ($photos as $p) {
 				$title = (string)($item['title'] ?? 'Chantier RMC BTP');
 				$cat = (string)($item['category'] ?? 'Gros Œuvre');
 				$desc = (string)($item['description'] ?? '');
+				$isVideo = (($item['media_type'] ?? 'image') === 'video');
 			?>
 				<div class="col-lg-3 col-md-4 col-sm-6 p-1 btp-gallery-card-col" data-cat="<?= htmlspecialchars($cat) ?>">
 					<div class="rmc-gallery-item position-relative btp-lightbox-trigger"
 					     data-lb-src="<?= htmlspecialchars($imgP) ?>"
+					     data-lb-type="<?= $isVideo ? 'video' : 'image' ?>"
 					     data-lb-title="<?= htmlspecialchars($title) ?>"
 					     data-lb-cat="<?= htmlspecialchars($cat) ?>"
 					     data-lb-desc="<?= htmlspecialchars($desc) ?>"
 					     style="height: 250px; overflow: hidden; border-radius: 12px; cursor: pointer; background: #0f172a;">
-						<img src="<?= htmlspecialchars($imgP) ?>"
-						     alt="<?= htmlspecialchars($title) ?>"
-						     loading="lazy"
-						     style="width: 100%; height: 100%; object-fit: cover; object-position: center top !important; transition: transform 0.45s ease;">
+						<?php if ($isVideo): ?>
+							<video src="<?= htmlspecialchars($imgP) ?>#t=0.5" muted playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover;"></video>
+							<span class="badge badge-danger position-absolute shadow-sm" style="top: 10px; left: 10px; z-index: 2; font-size: 10.5px;">
+								<i class="fa fa-play mr-1"></i> VIDÉO
+							</span>
+						<?php else: ?>
+							<img src="<?= htmlspecialchars($imgP) ?>"
+							     alt="<?= htmlspecialchars($title) ?>"
+							     loading="lazy"
+							     style="width: 100%; height: 100%; object-fit: cover; object-position: center top !important; transition: transform 0.45s ease;">
+						<?php endif; ?>
 						<div class="rmc-gallery-overlay d-flex flex-column justify-content-between p-3"
 						     style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(12,46,96,0.92) 100%); opacity: 0; transition: opacity 0.3s ease;">
 							<div class="d-flex justify-content-between align-items-center">

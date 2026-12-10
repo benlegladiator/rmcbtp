@@ -12,6 +12,7 @@ function initWorksiteGalleryTable(PDO $pdo, array $featuredSeed = []): void {
         $pdo->exec("CREATE TABLE IF NOT EXISTS worksite_gallery (
             id INT AUTO_INCREMENT PRIMARY KEY,
             image_url VARCHAR(255) NOT NULL,
+            media_type VARCHAR(10) NOT NULL DEFAULT 'image',
             title VARCHAR(150) NOT NULL DEFAULT 'Chantier & Savoir-Faire BTP',
             category VARCHAR(80) NOT NULL DEFAULT 'Chantiers & Terrain',
             description VARCHAR(255) NULL,
@@ -19,6 +20,12 @@ function initWorksiteGalleryTable(PDO $pdo, array $featuredSeed = []): void {
             is_active TINYINT(1) NOT NULL DEFAULT 1,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+        // Migration douce si la table existait déjà sans media_type
+        $colChk = $pdo->query("SHOW COLUMNS FROM worksite_gallery LIKE 'media_type'")->fetch();
+        if (!$colChk) {
+            $pdo->exec("ALTER TABLE worksite_gallery ADD COLUMN media_type VARCHAR(10) NOT NULL DEFAULT 'image' AFTER image_url");
+        }
 
         $count = (int)$pdo->query("SELECT COUNT(*) FROM worksite_gallery")->fetchColumn();
         if ($count === 0) {
@@ -78,6 +85,8 @@ function getWorksiteGallery(PDO $pdo, array $featuredSeed = [], bool $onlyActive
             $clean = ltrim(preg_replace('/\?.*$/', '', (string)$row['image_url']), '/');
             if ($clean !== '' && file_exists(__DIR__ . '/../' . $clean)) {
                 $row['clean_url'] = $clean;
+                $isVid = (($row['media_type'] ?? '') === 'video') || preg_match('/\.(mp4|webm|mov|m4v)$/i', $clean);
+                $row['media_type'] = $isVid ? 'video' : 'image';
                 $rows[] = $row;
             }
         }
@@ -227,6 +236,7 @@ function renderWorksiteLightboxAssets(): void {
                 <i class="fa fa-chevron-left"></i>
             </button>
             <img id="btpLbImg" src="" alt="">
+            <video id="btpLbVideo" controls playsinline style="max-width: 100%; max-height: 74vh; display: none; background: #000; outline: none;"></video>
             <button type="button" class="btp-lightbox-nav btp-lightbox-next" id="btpLbNext" aria-label="Photo suivante">
                 <i class="fa fa-chevron-right"></i>
             </button>
@@ -247,6 +257,7 @@ function renderWorksiteLightboxAssets(): void {
     var backdrop = document.getElementById('btpGalleryLightbox');
     if (!backdrop) return;
     var imgEl = document.getElementById('btpLbImg');
+    var vidEl = document.getElementById('btpLbVideo');
     var titleEl = document.getElementById('btpLbTitle');
     var catEl = document.getElementById('btpLbCat');
     var descEl = document.getElementById('btpLbDesc');
@@ -263,6 +274,7 @@ function renderWorksiteLightboxAssets(): void {
             if (card && (card.classList.contains('d-none') || card.style.display === 'none')) continue;
             list.push({
                 src: nodes[i].getAttribute('data-lb-src') || '',
+                type: nodes[i].getAttribute('data-lb-type') || 'image',
                 title: nodes[i].getAttribute('data-lb-title') || '',
                 cat: nodes[i].getAttribute('data-lb-cat') || '',
                 desc: nodes[i].getAttribute('data-lb-desc') || ''
@@ -275,8 +287,18 @@ function renderWorksiteLightboxAssets(): void {
         if (!items.length) return;
         currentIdx = (idx + items.length) % items.length;
         var it = items[currentIdx];
-        imgEl.src = it.src;
-        imgEl.alt = it.title;
+        if (it.type === 'video') {
+            imgEl.style.display = 'none';
+            imgEl.src = '';
+            vidEl.style.display = 'block';
+            vidEl.src = it.src;
+            vidEl.play().catch(function(){});
+        } else {
+            if (vidEl) { vidEl.pause(); vidEl.src = ''; vidEl.style.display = 'none'; }
+            imgEl.style.display = 'block';
+            imgEl.src = it.src;
+            imgEl.alt = it.title;
+        }
         titleEl.textContent = it.title;
         catEl.textContent = it.cat;
         descEl.textContent = it.desc;
@@ -296,6 +318,7 @@ function renderWorksiteLightboxAssets(): void {
     }
 
     function closeLightbox() {
+        if (vidEl) { vidEl.pause(); vidEl.src = ''; }
         backdrop.classList.remove('is-open');
         document.body.style.overflow = '';
     }
