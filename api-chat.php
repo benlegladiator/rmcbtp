@@ -134,7 +134,7 @@ function callGeminiAI($apiKey, $userMessage, $history, $companyName, $directorNa
 
     $systemInstruction = "Tu es l'ingénieur-conseil virtuel de {$companyName} ({$address}).
 Histoire & Envergure de l'entreprise :
-- Créée en 2017 par ses cofondateurs (Chirac, Makair et Rodrigue).
+- Créée en 2017 par ses cofondateurs (Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue).
 - Équipe d'ingénierie et bureau d'études dirigé sur le terrain par nos ingénieurs en génie civil et conducteurs de travaux certifiés.
 - Slogan officiel : 'Construire aujourd\'hui les solutions de demain.'
 - Bilan & Chiffres clés : Plus de 700 travaux réalisés au Cameroun, 52 travaux à l'international, réseau actif dans plus de 64 pays partenaires.
@@ -445,8 +445,8 @@ elseif (hasWord($cleanMsg, ['devis', 'prix', 'cout', 'coût', 'combien', 'tarif'
 }
 
 // 12. Historique, Fondateurs, Vision & Chiffres Clés RMC BTP
-elseif (hasWord($cleanMsg, ['histoire', 'historique', 'fondateur', 'fondateurs', 'creation', 'création', 'cree', 'créé', 'chirac', 'makair', 'marcair', 'vision', 'chiffre', 'chiffres'])) {
-    $reply = "🏛️ **Histoire & Envergure de RMC BTP SARL :**\n\n• **Fondation :** Créée en **2017** par ses trois cofondateurs — **Chirac, Makair et Rodrigue** — unis par une vision d'innovation et de rigueur constructive.\n• **Bilan d'excellence :** Plus de **700 chantiers réalisés** avec succès à Yaoundé, au Cameroun et à l'étranger.\n• **Rayonnement :** **52 réalisations à l'international** et un réseau actif de partenaires dans plus de **64 pays**.\n• **Devise :** *« Construire aujourd'hui les solutions de demain. »*";
+elseif (hasWord($cleanMsg, ['histoire', 'historique', 'fondateur', 'fondateurs', 'creation', 'création', 'cree', 'créé', 'chirac', 'chyrac', 'makair', 'marcair', 'macaire', 'vision', 'chiffre', 'chiffres'])) {
+    $reply = "🏛️ **Histoire & Envergure de RMC BTP SARL :**\n\n• **Fondation :** Créée en **2017** par ses trois cofondateurs — **Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue** — unis par une vision d'innovation et de rigueur constructive.\n• **Bilan d'excellence :** Plus de **700 chantiers réalisés** avec succès à Yaoundé, au Cameroun et à l'étranger.\n• **Rayonnement :** **52 réalisations à l'international** et un réseau actif de partenaires dans plus de **64 pays**.\n• **Devise :** *« Construire aujourd'hui les solutions de demain. »*";
     $suggestions = [
         ['label' => '👥 Découvrir nos fondateurs', 'action' => 'flow_devis'],
         ['label' => '🏗️ Lancer une estimation de projet', 'action' => 'flow_devis']

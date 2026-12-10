@@ -1,6 +1,6 @@
 <?php
 $pageTitle = "À Propos de RMC BTP SARL | Notre Histoire, Vision & Réalisations";
-$pageDescription = "Découvrez RMC BTP SARL : créée en 2017 par ses cofondateurs Chirac, Marcair et Rodrigue Djomo. Plus de 700 réalisations au Cameroun et à l'international.";
+$pageDescription = "Découvrez RMC BTP SARL : créée en 2017 par ses cofondateurs Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue. Plus de 700 réalisations au Cameroun et à l'international.";
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
 require_once __DIR__ . '/config/visuals_helper.php';
@@ -49,7 +49,7 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 				<span class="subheading text-primary font-weight-bold" style="letter-spacing: 2px;">NOTRE HISTOIRE & NOTRE VISION</span>
 				<h2 class="mb-4 font-weight-bold" style="font-size: 2.2rem;">Une Ambition Née en 2017</h2>
 				<p class="text-muted" style="line-height: 1.8;">
-					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Chirac, Marcair et Rodrigue</strong> —, <strong>RMCBTP</strong> est née d'une ambition commune : développer des solutions novatrices et durables dans le secteur du bâtiment et des travaux publics, en plaçant la qualité, l'innovation technique et la satisfaction des clients au sommet de nos priorités.
+					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue</strong> —, <strong>RMCBTP</strong> est née d'une ambition commune : développer des solutions novatrices et durables dans le secteur du bâtiment et des travaux publics, en plaçant la qualité, l'innovation technique et la satisfaction des clients au sommet de nos priorités.
 				</p>
 				<p class="text-muted" style="line-height: 1.8;">
 					Au fil de son évolution, cette initiative s'est développée pour devenir la grande structure <strong>RMC BTP SARL</strong>, avec une vision résolument tournée vers l'expansion, la diversification des services (avec nos pôles intégrés <strong>SIMS Quincaillerie</strong> et <strong>SIMS Décor</strong>) et une ouverture affirmée à l'international.
@@ -98,11 +98,11 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 		</div>
 
 		<div class="row justify-content-center">
-			<!-- Cofondateur 1 : CHIRAC -->
+			<!-- Cofondateur 1 : CHYRAC TCHOKOGOUE -->
 			<div class="col-lg-4 col-md-6 ftco-animate mb-4">
 				<div class="staff bg-white rounded-xl shadow-sm overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #e2e8f0; border-radius: 18px;">
 					<div>
-						<!-- Photo Réelle Cofondateur Chirac -->
+						<!-- Photo Réelle Cofondateur Chyrac Tchokogoue -->
 						<div class="fondateur-photo-slot position-relative" style="height: 340px; background-image: url('<?= htmlspecialchars($founderChirac['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($founderChirac['focal']) ?>;">
 							<div class="position-absolute" style="top:0; left:0; right:0; bottom:0; background: linear-gradient(to top, rgba(12,46,96,0.85) 0%, rgba(0,0,0,0) 50%);"></div>
 							<div class="position-absolute" style="bottom: 15px; left: 20px;">
@@ -112,24 +112,25 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 							</div>
 						</div>
 						<div class="p-4 text-center">
-							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.4rem;">CHIRAC</h4>
+							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.3rem;">CHYRAC TCHOKOGOUE</h4>
 							<span class="text-primary font-weight-bold d-block mb-3" style="font-size: 0.95rem;">Cofondateur RMCBTP</span>
 							<p class="text-muted small" style="line-height: 1.7;">
 								Acteur clé de la création de la vision originelle en 2017, engagé dans le développement d'infrastructures pérennes et la culture de la rigueur opérationnelle.
 							</p>
 						</div>
 					</div>
-					<div class="p-3 bg-light border-top text-center">
+					<div class="p-3 bg-light border-top text-center d-flex justify-content-between align-items-center">
 						<small class="text-muted font-weight-bold"><i class="fa fa-check-circle text-success mr-1"></i> Pilier Fondateur</small>
+						<a href="tel:+237678296905" class="badge badge-primary px-2 py-1 text-white"><i class="fa fa-phone mr-1"></i> 678 29 69 05</a>
 					</div>
 				</div>
 			</div>
 
-			<!-- Cofondateur 2 : MAKAIR -->
+			<!-- Cofondateur 2 : FOKOU MACAIRE -->
 			<div class="col-lg-4 col-md-6 ftco-animate mb-4">
 				<div class="staff bg-white rounded-xl shadow-sm overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 1.5px solid #e2e8f0; border-radius: 18px;">
 					<div>
-						<!-- Photo Réelle Cofondateur Makair -->
+						<!-- Photo Réelle Cofondateur Fokou Macaire -->
 						<div class="fondateur-photo-slot position-relative" style="height: 340px; background-image: url('<?= htmlspecialchars($founderMakair['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($founderMakair['focal']) ?>;">
 							<div class="position-absolute" style="top:0; left:0; right:0; bottom:0; background: linear-gradient(to top, rgba(12,46,96,0.85) 0%, rgba(0,0,0,0) 50%);"></div>
 							<div class="position-absolute" style="bottom: 15px; left: 20px;">
@@ -139,24 +140,25 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 							</div>
 						</div>
 						<div class="p-4 text-center">
-							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.4rem;">MAKAIR</h4>
+							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.3rem;">FOKOU MACAIRE</h4>
 							<span class="text-primary font-weight-bold d-block mb-3" style="font-size: 0.95rem;">Cofondateur RMCBTP</span>
 							<p class="text-muted small" style="line-height: 1.7;">
 								Cofondateur engagé dans la dynamique de croissance, le développement de partenariats solides et l'ouverture des projets au-delà des frontières nationales.
 							</p>
 						</div>
 					</div>
-					<div class="p-3 bg-light border-top text-center">
+					<div class="p-3 bg-light border-top text-center d-flex justify-content-between align-items-center">
 						<small class="text-muted font-weight-bold"><i class="fa fa-check-circle text-success mr-1"></i> Pilier Fondateur</small>
+						<a href="tel:+237691705231" class="badge badge-primary px-2 py-1 text-white"><i class="fa fa-phone mr-1"></i> 691 70 52 31</a>
 					</div>
 				</div>
 			</div>
 
-			<!-- Cofondateur 3 & Direction : RODRIGUE DJOMO (Mis en avant) -->
+			<!-- Cofondateur 3 & Direction : DJOMO TOUBIWOU JEAN RODRIGUE (Mis en avant) -->
 			<div class="col-lg-4 col-md-6 ftco-animate mb-4">
 				<div class="staff bg-white rounded-xl shadow overflow-hidden h-100 d-flex flex-column justify-content-between" style="border: 2px solid #0c2e60; border-radius: 18px;">
 					<div>
-						<!-- Photo Officielle Rodrigue Djomo -->
+						<!-- Photo Officielle Djomo Toubiwou Jean Rodrigue -->
 						<div class="fondateur-photo-slot position-relative" style="height: 340px; background-image: url('<?= htmlspecialchars($founderRodrigue['url']) ?>'); background-size: cover; background-position: <?= htmlspecialchars($founderRodrigue['focal']) ?>;">
 							<div class="position-absolute" style="top:0; left:0; right:0; bottom:0; background: linear-gradient(to top, rgba(12,46,96,0.85) 0%, rgba(0,0,0,0) 50%);"></div>
 							<div class="position-absolute" style="bottom: 15px; left: 20px;">
@@ -166,15 +168,16 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 							</div>
 						</div>
 						<div class="p-4 text-center">
-							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.4rem;">RODRIGUE DJOMO</h4>
+							<h4 class="font-weight-bold mb-1 text-dark" style="font-size: 1.22rem;">DJOMO TOUBIWOU JEAN RODRIGUE</h4>
 							<span class="badge badge-light border text-primary font-weight-bold px-3 py-1 mb-3" style="font-size: 0.9rem;">Directeur Général</span>
 							<p class="text-muted small" style="line-height: 1.7;">
 								Pilote opérationnel et stratégique de <strong>RMC BTP SARL</strong>, articulant le gros œuvre, la centrale <strong>SIMS Quincaillerie</strong> et le pôle <strong>SIMS Décor</strong> pour offrir des édifices clés en main.
 							</p>
 						</div>
 					</div>
-					<div class="p-3 bg-light border-top text-center">
-						<small class="text-muted font-weight-bold"><i class="fa fa-shield text-primary mr-1"></i> Direction Générale • Yaoundé</small>
+					<div class="p-3 bg-light border-top text-center d-flex justify-content-between align-items-center">
+						<small class="text-muted font-weight-bold"><i class="fa fa-shield text-primary mr-1"></i> Direction Générale</small>
+						<a href="tel:+237693909159" class="badge badge-primary px-2 py-1 text-white"><i class="fa fa-phone mr-1"></i> 693 90 91 59</a>
 					</div>
 				</div>
 			</div>
@@ -203,10 +206,104 @@ $directionToukam = getVisualInfo($aboutVisuals, 'direction_toukam', 'images/_JMP
 								Responsable des études de structures, du calcul de portance et du contrôle qualité permanent sur l'ensemble de nos chantiers. M. TOUKAM veille au strict respect des dosages béton (350 kg/m³ vibré), des normes parasismiques et des rétro-plannings contractuels.
 							</p>
 						</div>
-						<div class="pt-3 border-top d-flex justify-content-between align-items-center">
-							<small class="text-muted font-weight-bold"><i class="fa fa-certificate text-warning mr-1"></i> Ingénierie & Suivi Qualité</small>
+						<div class="pt-3 border-top d-flex flex-wrap justify-content-between align-items-center">
+							<a href="tel:+237691972197" class="text-primary font-weight-bold small mb-2 mb-sm-0"><i class="fa fa-phone mr-1"></i> (+237) 691 97 21 97</a>
 							<a href="contact.php" class="btn btn-sm btn-outline-primary px-3 font-weight-bold">Échanger sur vos Plans</a>
 						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- RESTE DE L'ÉQUIPE OPÉRATIONNELLE & ENCADREMENT -->
+		<div class="row justify-content-center mt-5 pt-4">
+			<div class="col-md-9 text-center heading-section ftco-animate mb-4">
+				<span class="subheading text-primary font-weight-bold" style="letter-spacing: 2px;">ENCADREMENT & OPÉRATIONS</span>
+				<h3 class="mb-2 font-weight-bold" style="color: #0c2e60;">Notre Équipe de Terrain & Administration</h3>
+				<p class="text-muted small">Des responsables engagés et joignables pour assurer le suivi quotidien de vos chantiers et dossiers.</p>
+			</div>
+		</div>
+		<div class="row justify-content-center">
+			<!-- 1. BAHOKEN DE BASSILEKIN BORIS LÉONEL -->
+			<div class="col-lg-3 col-md-6 ftco-animate mb-4">
+				<div class="bg-white rounded-xl shadow-sm p-4 h-100 d-flex flex-column justify-content-between text-center" style="border: 1.5px solid #e2e8f0; border-radius: 16px;">
+					<div>
+						<div class="mx-auto mb-3 d-flex align-items-center justify-content-center font-weight-bold text-white shadow-sm" style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #0c2e60, #1d4ed8); font-size: 1.25rem;">
+							BB
+						</div>
+						<h5 class="font-weight-bold text-dark mb-1" style="font-size: 1.02rem; line-height: 1.35;">BAHOKEN DE BASSILEKIN BORIS LÉONEL</h5>
+						<span class="badge badge-light border text-primary font-weight-bold px-2 py-1 mb-3" style="font-size: 0.78rem;">Équipe Opérationnelle</span>
+					</div>
+					<div class="pt-3 border-top">
+						<a href="tel:+237693571050" class="btn btn-sm btn-outline-primary btn-block font-weight-bold mb-2">
+							<i class="fa fa-phone mr-1"></i> 693 57 10 50
+						</a>
+						<a href="https://wa.me/237693571050" target="_blank" class="btn btn-sm btn-outline-success btn-block font-weight-bold">
+							<i class="fab fa-whatsapp mr-1"></i> WhatsApp
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- 2. BENGONO NDANGA ANDRÉ FRÉDÉRIC -->
+			<div class="col-lg-3 col-md-6 ftco-animate mb-4">
+				<div class="bg-white rounded-xl shadow-sm p-4 h-100 d-flex flex-column justify-content-between text-center" style="border: 1.5px solid #e2e8f0; border-radius: 16px;">
+					<div>
+						<div class="mx-auto mb-3 d-flex align-items-center justify-content-center font-weight-bold text-white shadow-sm" style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #0c2e60, #1d4ed8); font-size: 1.25rem;">
+							BN
+						</div>
+						<h5 class="font-weight-bold text-dark mb-1" style="font-size: 1.02rem; line-height: 1.35;">BENGONO NDANGA ANDRÉ FRÉDÉRIC</h5>
+						<span class="badge badge-light border text-primary font-weight-bold px-2 py-1 mb-3" style="font-size: 0.78rem;">Équipe Opérationnelle</span>
+					</div>
+					<div class="pt-3 border-top">
+						<a href="tel:+237659500402" class="btn btn-sm btn-outline-primary btn-block font-weight-bold mb-2">
+							<i class="fa fa-phone mr-1"></i> 659 50 04 02
+						</a>
+						<a href="https://wa.me/237659500402" target="_blank" class="btn btn-sm btn-outline-success btn-block font-weight-bold">
+							<i class="fab fa-whatsapp mr-1"></i> WhatsApp
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- 3. MOCTO VINCENT -->
+			<div class="col-lg-3 col-md-6 ftco-animate mb-4">
+				<div class="bg-white rounded-xl shadow-sm p-4 h-100 d-flex flex-column justify-content-between text-center" style="border: 1.5px solid #e2e8f0; border-radius: 16px;">
+					<div>
+						<div class="mx-auto mb-3 d-flex align-items-center justify-content-center font-weight-bold text-white shadow-sm" style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #0c2e60, #1d4ed8); font-size: 1.25rem;">
+							MV
+						</div>
+						<h5 class="font-weight-bold text-dark mb-1" style="font-size: 1.02rem; line-height: 1.35;">MOCTO VINCENT</h5>
+						<span class="badge badge-light border text-primary font-weight-bold px-2 py-1 mb-3" style="font-size: 0.78rem;">Équipe Opérationnelle</span>
+					</div>
+					<div class="pt-3 border-top">
+						<a href="tel:+237691206241" class="btn btn-sm btn-outline-primary btn-block font-weight-bold mb-2">
+							<i class="fa fa-phone mr-1"></i> 691 20 62 41
+						</a>
+						<a href="https://wa.me/237691206241" target="_blank" class="btn btn-sm btn-outline-success btn-block font-weight-bold">
+							<i class="fab fa-whatsapp mr-1"></i> WhatsApp
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- 4. REBECCA MBEWOH ABANDA -->
+			<div class="col-lg-3 col-md-6 ftco-animate mb-4">
+				<div class="bg-white rounded-xl shadow-sm p-4 h-100 d-flex flex-column justify-content-between text-center" style="border: 1.5px solid #e2e8f0; border-radius: 16px;">
+					<div>
+						<div class="mx-auto mb-3 d-flex align-items-center justify-content-center font-weight-bold text-white shadow-sm" style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #d97706, #f59e0b); font-size: 1.25rem;">
+							RA
+						</div>
+						<h5 class="font-weight-bold text-dark mb-1" style="font-size: 1.02rem; line-height: 1.35;">REBECCA MBEWOH ABANDA</h5>
+						<span class="badge badge-light border text-primary font-weight-bold px-2 py-1 mb-3" style="font-size: 0.78rem;">Équipe & Coordination</span>
+					</div>
+					<div class="pt-3 border-top">
+						<a href="tel:+237695126202" class="btn btn-sm btn-outline-primary btn-block font-weight-bold mb-2">
+							<i class="fa fa-phone mr-1"></i> 695 12 62 02
+						</a>
+						<a href="https://wa.me/237695126202" target="_blank" class="btn btn-sm btn-outline-success btn-block font-weight-bold">
+							<i class="fab fa-whatsapp mr-1"></i> WhatsApp
+						</a>
 					</div>
 				</div>
 			</div>

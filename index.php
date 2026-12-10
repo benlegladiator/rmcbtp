@@ -848,7 +848,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 				<span class="subheading text-primary font-weight-bold" style="letter-spacing: 2px;">NOTRE HISTOIRE & NOTRE AMBITION</span>
 				<h2 class="mb-4 font-weight-bold" style="font-size: 2.3rem;">Construire Aujourd'hui les Solutions de Demain</h2>
 				<p class="text-muted lead">
-					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Chirac, Marcair et Rodrigue</strong> —, <strong>RMC BTP SARL</strong> est née d'une ambition commune : concevoir des ouvrages pérennes au Cameroun et à l'international avec rigueur et innovation.
+					Créée en <strong>2017</strong> par trois cofondateurs — <strong>Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue</strong> —, <strong>RMC BTP SARL</strong> est née d'une ambition commune : concevoir des ouvrages pérennes au Cameroun et à l'international avec rigueur et innovation.
 				</p>
 			</div>
 		</div>
@@ -893,7 +893,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 				<ul class="list-unstyled mb-4">
 					<li class="mb-3 d-flex align-items-start">
 						<i class="fa fa-check-circle text-primary mt-1 mr-3" style="font-size: 18px;"></i>
-						<span><strong>Initiative Fondatrice 2017 :</strong> Chirac, Marcair et Rodrigue unis pour l'excellence BTP.</span>
+						<span><strong>Initiative Fondatrice 2017 :</strong> Chyrac Tchokogoue, Fokou Macaire et Djomo Toubiwou Jean Rodrigue unis pour l'excellence BTP.</span>
 					</li>
 					<li class="mb-3 d-flex align-items-start">
 						<i class="fa fa-check-circle text-primary mt-1 mr-3" style="font-size: 18px;"></i>
