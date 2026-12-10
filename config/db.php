@@ -133,6 +133,42 @@ function getDBConnection() {
         }
     } catch (Exception $e) {}
 
+    // Auto-réparation unique de l'encodage CP850 (mojibake ├®, ┼Æ, etc.) si présent en base
+    try {
+        $flagStmt = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'encoding_cp850_fixed' LIMIT 1");
+        $flagStmt->execute();
+        if ($flagStmt->fetchColumn() !== '1' && function_exists('iconv')) {
+            $tablesToFix = ['articles', 'media', 'messages', 'projects', 'services', 'testimonials', 'page_visuals', 'settings'];
+            foreach ($tablesToFix as $tbl) {
+                $exists = $pdo->query("SHOW TABLES LIKE '$tbl'")->fetch();
+                if (!$exists) continue;
+                $pkRow = $pdo->query("SHOW KEYS FROM `$tbl` WHERE Key_name = 'PRIMARY'")->fetch(PDO::FETCH_ASSOC);
+                if (!$pkRow) continue;
+                $pk = $pkRow['Column_name'];
+
+                $rows = $pdo->query("SELECT * FROM `$tbl`")->fetchAll(PDO::FETCH_ASSOC);
+                foreach ($rows as $row) {
+                    $updates = [];
+                    $params = [];
+                    foreach ($row as $col => $val) {
+                        if ($col === $pk || !is_string($val) || $val === '') continue;
+                        if (!preg_match('/[\x{2500}-\x{257F}]|├|┬|┤|┼/u', $val)) continue;
+                        $decoded = @iconv('UTF-8', 'CP850//IGNORE', $val);
+                        if ($decoded !== false && $decoded !== '' && $decoded !== $val && mb_check_encoding($decoded, 'UTF-8')) {
+                            $updates[] = "`$col` = ?";
+                            $params[] = $decoded;
+                        }
+                    }
+                    if (!empty($updates)) {
+                        $params[] = $row[$pk];
+                        $pdo->prepare("UPDATE `$tbl` SET " . implode(', ', $updates) . " WHERE `$pk` = ?")->execute($params);
+                    }
+                }
+            }
+            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('encoding_cp850_fixed', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
+        }
+    } catch (Exception $e) {}
+
     return $pdo;
 }
 
