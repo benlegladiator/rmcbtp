@@ -182,22 +182,23 @@ function getDBConnection() {
 
     // Mise à jour unique des images des services pour remplacer les photos génériques par des clichés authentiques RMC BTP
     try {
-        $srvFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'services_images_authentic_fixed' LIMIT 1");
+        $srvFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'services_images_authentic_v2' LIMIT 1");
         $srvFlag->execute();
         if ($srvFlag->fetchColumn() !== '1') {
-            $srvMap = [
-                'gros-oeuvre-maconnerie'        => 'images/IMG-20261015-WA0129.jpg',
-                'second-oeuvre-finitions'       => 'images/IMG-20261029-WA0125.jpg',
-                'genie-civil-vrd'               => 'images/IMG-20261029-WA0105.jpg',
-                'renovation-rehabilitation'     => 'images/IMG-20261029-WA0099.jpg',
-                'etudes-techniques-architecture'=> 'images/IMG-20261015-WA0054.jpg',
-                'conduite-travaux-pilotage'     => 'images/IMG-20261029-WA0108.jpg',
+            $byOldImg = [
+                '%services-1%' => 'images/IMG-20261015-WA0129.jpg',
+                '%services-2%' => 'images/IMG-20261029-WA0125.jpg',
+                '%services-3%' => 'images/IMG-20261029-WA0105.jpg',
+                '%services-4%' => 'images/IMG-20261029-WA0099.jpg',
+                '%services-5%' => 'images/IMG-20261015-WA0054.jpg',
+                '%services-6%' => 'images/IMG-20261029-WA0108.jpg',
+                '%_JMP6286%'   => 'images/IMG-20261029-WA0125.jpg',
             ];
-            $uStmt = $pdo->prepare("UPDATE services SET image = ? WHERE slug = ? AND (image LIKE 'images/services-%' OR image LIKE '%_JMP6286%')");
-            foreach ($srvMap as $slug => $imgPath) {
-                $uStmt->execute([$imgPath, $slug]);
+            $uStmt = $pdo->prepare("UPDATE services SET image = ? WHERE image LIKE ?");
+            foreach ($byOldImg as $pattern => $imgPath) {
+                $uStmt->execute([$imgPath, $pattern]);
             }
-            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('services_images_authentic_fixed', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
+            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('services_images_authentic_v2', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
         }
     } catch (Exception $e) {}
 
