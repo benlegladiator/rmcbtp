@@ -43,6 +43,12 @@ $siteLogo = getVisualInfo($identityVisuals ?? getPageVisuals($pdo, 'identity'), 
 					</a>
 				</li>
 				<li class="nav-item">
+					<a href="galerie.php" class="nav-link nav-link-clean <?= $currentPage === 'galerie.php' ? 'active' : '' ?>">
+						<i class="fa fa-images nav-icon-dynamic"></i>
+						<span>Galerie</span>
+					</a>
+				</li>
+				<li class="nav-item">
 					<a href="blog.php" class="nav-link nav-link-clean <?= in_array($currentPage, ['blog.php', 'blog-single.php']) ? 'active' : '' ?>">
 						<i class="fa fa-newspaper-o nav-icon-dynamic"></i>
 						<span>Actualités</span>

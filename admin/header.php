@@ -101,6 +101,13 @@ $adminCurrentPage = basename($_SERVER['PHP_SELF'], '.php');
       </li>
 
       <li class="sidebar-item">
+        <a href="galerie.php" class="sidebar-link <?php echo ($adminCurrentPage === 'galerie') ? 'active' : ''; ?>">
+          <i class="fas fa-images"></i>
+          <span>Galerie Chantiers</span>
+        </a>
+      </li>
+
+      <li class="sidebar-item">
         <a href="visuals.php" class="sidebar-link <?php echo ($adminCurrentPage === 'visuals') ? 'active' : ''; ?>">
           <i class="fas fa-layer-group"></i>
           <span>Visuels par Section</span>

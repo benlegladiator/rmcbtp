@@ -1622,23 +1622,36 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 			['url' => 'images/IMG-20261029-WA0127.jpg', 'title' => "Caniveaux & Évacuation VRD", 'cat' => "Génie Civil & VRD", 'desc' => "Caniveaux bétonnés dalots pour assainissement des eaux pluviales."],
 			['url' => 'images/IMG-20261029-WA0140.jpg', 'title' => "Rénovation & Enduits Décoratifs", 'cat' => "Rénovation", 'desc' => "Traitement de façade, lissage d'enduit et peinture extérieure microporeuse."],
 		];
+		require_once __DIR__ . '/config/gallery_helper.php';
+		$allGalleryPhotos = getWorksiteGallery($pdo, $rmcWorksitePhotos);
+		$totalGalleryCount = count($allGalleryPhotos);
+		$initialVisibleCount = 20;
 		?>
 
-		<div class="row no-gutters rmc-gallery-grid" style="border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
-			<?php foreach ($rmcWorksitePhotos as $idx => $item): 
-				$imgP = resolveImage($item['url']);
+		<div class="row no-gutters rmc-gallery-grid" id="rmcWorksiteGrid" style="border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+			<?php foreach ($allGalleryPhotos as $idx => $item): 
+				$imgP = resolveImage($item['clean_url'] ?? $item['image_url']);
+				$isExtra = ($idx >= $initialVisibleCount);
+				$itemTitle = (string)($item['title'] ?? 'Chantier RMC BTP');
+				$itemCat = (string)($item['category'] ?? 'Gros Œuvre');
+				$itemDesc = (string)($item['description'] ?? '');
 			?>
-				<div class="col-lg-3 col-md-4 col-sm-6 p-1">
-					<div class="rmc-gallery-item position-relative" style="height: 250px; overflow: hidden; border-radius: 12px; cursor: pointer;">
+				<div class="col-lg-3 col-md-4 col-sm-6 p-1 btp-gallery-card-col <?= $isExtra ? 'd-none btp-gallery-extra' : '' ?>">
+					<div class="rmc-gallery-item position-relative btp-lightbox-trigger"
+					     data-lb-src="<?= htmlspecialchars($imgP) ?>"
+					     data-lb-title="<?= htmlspecialchars($itemTitle) ?>"
+					     data-lb-cat="<?= htmlspecialchars($itemCat) ?>"
+					     data-lb-desc="<?= htmlspecialchars($itemDesc) ?>"
+					     style="height: 250px; overflow: hidden; border-radius: 12px; cursor: pointer;">
 						<img src="<?= htmlspecialchars($imgP) ?>" 
-						     alt="<?= htmlspecialchars($item['title']) ?>" 
+						     alt="<?= htmlspecialchars($itemTitle) ?>" 
 						     loading="lazy"
 						     style="width: 100%; height: 100%; object-fit: cover; object-position: center top !important; transition: transform 0.5s ease;">
 						<div class="rmc-gallery-overlay d-flex flex-column justify-content-between p-3" 
 						     style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(12,46,96,0.92) 100%); opacity: 0; transition: opacity 0.3s ease;">
 							<div class="d-flex justify-content-between align-items-center">
 								<span class="badge badge-warning text-dark font-weight-bold px-2 py-1" style="font-size: 10.5px; border-radius: 6px;">
-									<?= htmlspecialchars($item['cat']) ?>
+									<?= htmlspecialchars($itemCat) ?>
 								</span>
 								<span class="text-white small" style="background: rgba(255,255,255,0.25); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
 									<i class="fa fa-search-plus"></i>
@@ -1646,10 +1659,10 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 							</div>
 							<div>
 								<h6 class="text-white font-weight-bold mb-1" style="font-size: 13.5px; line-height: 1.3;">
-									<?= htmlspecialchars($item['title']) ?>
+									<?= htmlspecialchars($itemTitle) ?>
 								</h6>
 								<p class="text-light small mb-0" style="font-size: 11px; opacity: 0.9; line-height: 1.3;">
-									<?= htmlspecialchars($item['desc']) ?>
+									<?= htmlspecialchars($itemDesc) ?>
 								</p>
 							</div>
 						</div>
@@ -1658,13 +1671,54 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 			<?php endforeach; ?>
 		</div>
 
-		<div class="text-center mt-4">
-			<a href="project.php" class="btn btn-primary py-3 px-5 font-weight-bold shadow-sm" style="border-radius: 50px; font-size: 14.5px;">
-				<i class="fa fa-images mr-2"></i> Consulter l'Album Complet de Tous Nos Chantiers
+		<div class="text-center mt-4 d-flex flex-wrap justify-content-center align-items-center" style="gap: 12px;">
+			<?php if ($totalGalleryCount > $initialVisibleCount): ?>
+				<button type="button" id="btnToggleMorePhotos" class="btn btn-warning text-dark py-3 px-4 font-weight-bold shadow-sm" style="border-radius: 50px; font-size: 14.5px;" data-total="<?= $totalGalleryCount ?>" data-initial="<?= $initialVisibleCount ?>">
+					<i class="fa fa-plus-circle mr-2"></i> Voir plus de photos (<span id="remainingPhotosCount"><?= $totalGalleryCount - $initialVisibleCount ?></span>)
+				</button>
+			<?php endif; ?>
+			<a href="galerie.php" class="btn btn-primary py-3 px-4 font-weight-bold shadow-sm" style="border-radius: 50px; font-size: 14.5px;">
+				<i class="fa fa-images mr-2"></i> Ouvrir la Galerie Complète (<?= $totalGalleryCount ?>)
 			</a>
 		</div>
 	</div>
 </section>
+<?php renderWorksiteLightboxAssets(); ?>
+<script>
+(function() {
+	var btn = document.getElementById('btnToggleMorePhotos');
+	if (!btn) return;
+	var expanded = false;
+	btn.addEventListener('click', function() {
+		var extras = document.querySelectorAll('#rmcWorksiteGrid .btp-gallery-extra');
+		if (!expanded) {
+			var revealed = 0;
+			var batch = 20;
+			for (var i = 0; i < extras.length; i++) {
+				if (extras[i].classList.contains('d-none')) {
+					extras[i].classList.remove('d-none');
+					revealed++;
+					if (revealed >= batch) break;
+				}
+			}
+			var stillHidden = document.querySelectorAll('#rmcWorksiteGrid .btp-gallery-extra.d-none').length;
+			if (stillHidden === 0) {
+				expanded = true;
+				btn.innerHTML = '<i class="fa fa-minus-circle mr-2"></i> Réduire la mosaïque';
+			} else {
+				var countSpan = document.getElementById('remainingPhotosCount');
+				if (countSpan) countSpan.textContent = stillHidden;
+			}
+		} else {
+			for (var j = 0; j < extras.length; j++) {
+				extras[j].classList.add('d-none');
+			}
+			expanded = false;
+			btn.innerHTML = '<i class="fa fa-plus-circle mr-2"></i> Voir plus de photos (<span id="remainingPhotosCount">' + extras.length + '</span>)';
+		}
+	});
+})();
+</script>
 <style>
 .rmc-gallery-item img {
 	object-fit: cover !important;
