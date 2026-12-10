@@ -169,6 +169,17 @@ function getDBConnection() {
         }
     } catch (Exception $e) {}
 
+    // Mise à jour unique des visuels Avant/Après si ils pointent encore vers des portraits ou fichiers absents
+    try {
+        $baFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'ba_defaults_fixed' LIMIT 1");
+        $baFlag->execute();
+        if ($baFlag->fetchColumn() !== '1') {
+            $pdo->prepare("UPDATE page_visuals SET image_url = 'images/IMG-20261015-WA0129.jpg', default_url = 'images/IMG-20261015-WA0129.jpg' WHERE section_key = 'ba_before' AND (image_url LIKE '%_JMP6244%' OR image_url LIKE 'uploads/visuals/%')")->execute();
+            $pdo->prepare("UPDATE page_visuals SET image_url = 'images/IMG-20261029-WA0104.jpg', default_url = 'images/IMG-20261029-WA0104.jpg' WHERE section_key = 'ba_after' AND (image_url LIKE '%_JMP6225%' OR image_url LIKE 'uploads/visuals/%')")->execute();
+            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('ba_defaults_fixed', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
+        }
+    } catch (Exception $e) {}
+
     return $pdo;
 }
 

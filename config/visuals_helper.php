@@ -262,8 +262,8 @@ function initPageVisualsTable($pdo, $forceSync = false) {
                 'section_name' => "Section C.1 : Comparateur Avant / Après Travaux",
                 'title' => "Visuel AVANT : État Initial ou Gros Œuvre Brut",
                 'description' => "Image du chantier avant les interventions et finitions.",
-                'image_url' => 'images/_JMP6244.jpg',
-                'default_url' => 'images/_JMP6244.jpg',
+                'image_url' => 'images/IMG-20261015-WA0129.jpg',
+                'default_url' => 'images/IMG-20261015-WA0129.jpg',
                 'focal_point' => 'center center',
                 'sort_order' => 67
             ],
@@ -273,8 +273,8 @@ function initPageVisualsTable($pdo, $forceSync = false) {
                 'section_name' => "Section C.1 : Comparateur Avant / Après Travaux",
                 'title' => "Visuel APRÈS : Rendu Final & Finitions Clés en Main",
                 'description' => "Image de l'ouvrage achevé avec finitions haut de gamme.",
-                'image_url' => 'images/_JMP6225.jpg',
-                'default_url' => 'images/_JMP6225.jpg',
+                'image_url' => 'images/IMG-20261029-WA0104.jpg',
+                'default_url' => 'images/IMG-20261029-WA0104.jpg',
                 'focal_point' => 'center center',
                 'sort_order' => 68
             ],
