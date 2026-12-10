@@ -16,9 +16,9 @@ $pageDescription = "Chantier BTP réalisé par RMC BTP SARL à " . htmlspecialch
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
 
-$mainImg = resolveImage($project['main_image'] ?? '', 'images/project-1.jpg');
-$beforeImg = resolveImage($project['before_image'] ?? '', 'images/about.jpg');
-$afterImg = resolveImage($project['after_image'] ?? $project['main_image'] ?? '', 'images/project-1.jpg');
+$mainImg = resolveImage($project['main_image'] ?? '', 'images/IMG-20261029-WA0104.jpg');
+$beforeImg = resolveImage($project['before_image'] ?? '', 'images/IMG-20261015-WA0129.jpg');
+$afterImg = resolveImage($project['after_image'] ?? $project['main_image'] ?? '', 'images/IMG-20261029-WA0104.jpg');
 
 // Galerie complémentaire
 $galleryStmt = $pdo->prepare("SELECT * FROM project_gallery WHERE project_id = ?");
@@ -30,7 +30,7 @@ $allDetailImages = [$mainImg];
 if (!empty($gallery)) {
 	foreach ($gallery as $g) {
 		if (!empty($g['image_url'])) {
-			$allDetailImages[] = resolveImage($g['image_url'], 'images/project-1.jpg');
+			$allDetailImages[] = resolveImage($g['image_url'], 'images/IMG-20261029-WA0104.jpg');
 		}
 	}
 }
@@ -150,7 +150,7 @@ $allDetailImages = array_values(array_unique($allDetailImages));
 					</h4>
 					<div class="row">
 						<?php foreach ($gallery as $gImg): 
-							$gPath = resolveImage($gImg['image_url'], 'images/project-1.jpg');
+							$gPath = resolveImage($gImg['image_url'], 'images/IMG-20261029-WA0104.jpg');
 						?>
 							<div class="col-md-4 col-6 mb-3">
 								<a href="<?= htmlspecialchars($gPath) ?>" class="image-popup d-block rounded overflow-hidden shadow-sm" style="height: 140px;">

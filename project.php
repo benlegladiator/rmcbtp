@@ -69,7 +69,7 @@ $categories = $catsStmt->fetchAll(PDO::FETCH_COLUMN);
 				<?php 
 				$projCount = 1;
 				foreach ($projects as $proj): 
-					$mainImg = resolveImage($proj['main_image'] ?? '', 'images/project-' . $projCount . '.jpg');
+					$mainImg = resolveImage($proj['main_image'] ?? '', 'images/IMG-20261029-WA0104.jpg');
 					
 					// Galerie de photos multiples pour carrousel défilant automatique
 					$projImages = [$mainImg];
@@ -77,7 +77,7 @@ $categories = $catsStmt->fetchAll(PDO::FETCH_COLUMN);
 					$stmtG->execute([$proj['id']]);
 					while ($grow = $stmtG->fetch(PDO::FETCH_ASSOC)) {
 						if (!empty($grow['image_url'])) {
-							$projImages[] = resolveImage($grow['image_url'], 'images/project-' . $projCount . '.jpg');
+							$projImages[] = resolveImage($grow['image_url'], 'images/IMG-20261029-WA0104.jpg');
 						}
 					}
 					$projImages = array_values(array_unique($projImages));

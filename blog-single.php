@@ -19,7 +19,7 @@ $pageDescription = htmlspecialchars($article['summary'] ?? '');
 require_once __DIR__ . '/includes/header.php';
 require_once __DIR__ . '/includes/navbar.php';
 
-$artImg = resolveImage($article['image'] ?? '', 'images/image_1.jpg');
+$artImg = resolveImage($article['image'] ?? '', 'images/IMG-20261015-WA0054.jpg');
 
 // Autres articles récents
 $recentStmt = $pdo->prepare("SELECT * FROM articles WHERE id != ? AND is_published = 1 ORDER BY id DESC LIMIT 3");
@@ -81,7 +81,7 @@ $recentArticles = $recentStmt->fetchAll();
 				<div class="sidebar-box p-4 bg-light rounded shadow-sm mb-4">
 					<h4 class="font-weight-bold text-dark mb-3">Articles Récents</h4>
 					<?php foreach ($recentArticles as $r): 
-						$rImg = resolveImage($r['image'] ?? '', 'images/image_1.jpg');
+						$rImg = resolveImage($r['image'] ?? '', 'images/IMG-20261015-WA0054.jpg');
 					?>
 						<div class="block-21 mb-3 d-flex">
 							<a class="blog-img mr-3 rounded" style="background-image: url('<?= htmlspecialchars($rImg) ?>'); width: 80px; height: 80px; min-width: 80px; background-size: cover; background-position: center;" href="blog-single.php?id=<?= $r['id'] ?>"></a>

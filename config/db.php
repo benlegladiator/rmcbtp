@@ -218,6 +218,39 @@ function getDBConnection() {
         }
     } catch (Exception $e) {}
 
+    // Remplacement des mentions FREE BTP par RMC BTP et des images génériques articles/projets
+    try {
+        $artFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'articles_and_brand_rmc_v1' LIMIT 1");
+        $artFlag->execute();
+        if ($artFlag->fetchColumn() !== '1') {
+            $pdo->exec("UPDATE articles SET title = REPLACE(REPLACE(title, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP'), summary = REPLACE(REPLACE(summary, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP'), content = REPLACE(REPLACE(content, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP')");
+            $pdo->exec("UPDATE services SET short_desc = REPLACE(REPLACE(short_desc, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP'), full_desc = REPLACE(REPLACE(full_desc, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP')");
+            $pdo->exec("UPDATE projects SET description = REPLACE(REPLACE(description, 'FREE BTP SARL', 'RMC BTP SARL'), 'FREE BTP', 'RMC BTP')");
+
+            $artImgs = ['images/IMG-20261015-WA0054.jpg', 'images/IMG-20261029-WA0100.jpg', 'images/IMG-20261029-WA0105.jpg'];
+            $allArt = $pdo->query("SELECT id, image FROM articles ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
+            $uArt = $pdo->prepare("UPDATE articles SET image = ? WHERE id = ?");
+            foreach ($allArt as $i => $aRow) {
+                $cur = ltrim(preg_replace('/\?.*$/', '', (string)$aRow['image']), '/');
+                if ($cur === '' || strpos($cur, 'image_') !== false || !file_exists(__DIR__ . '/../' . $cur)) {
+                    $uArt->execute([$artImgs[$i % count($artImgs)], $aRow['id']]);
+                }
+            }
+
+            $projImgs = ['images/IMG-20261029-WA0104.jpg', 'images/IMG-20261029-WA0125.jpg', 'images/IMG-20261015-WA0129.jpg', 'images/IMG-20261029-WA0099.jpg', 'images/IMG-20261029-WA0105.jpg', 'images/IMG-20261029-WA0108.jpg'];
+            $allProj = $pdo->query("SELECT id, main_image FROM projects ORDER BY id ASC")->fetchAll(PDO::FETCH_ASSOC);
+            $uProj = $pdo->prepare("UPDATE projects SET main_image = ? WHERE id = ?");
+            foreach ($allProj as $i => $pRow) {
+                $cur = ltrim(preg_replace('/\?.*$/', '', (string)$pRow['main_image']), '/');
+                if ($cur === '' || strpos($cur, 'project-') !== false || !file_exists(__DIR__ . '/../' . $cur)) {
+                    $uProj->execute([$projImgs[$i % count($projImgs)], $pRow['id']]);
+                }
+            }
+
+            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('articles_and_brand_rmc_v1', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
+        }
+    } catch (Exception $e) {}
+
     return $pdo;
 }
 

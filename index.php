@@ -1495,7 +1495,7 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 				$stmtG->execute([$proj['id']]);
 				while ($grow = $stmtG->fetch(PDO::FETCH_ASSOC)) {
 					if (!empty($grow['image_url'])) {
-						$projImages[] = resolveImage($grow['image_url'], 'images/project-' . $projIdx . '.jpg');
+						$projImages[] = resolveImage($grow['image_url'], 'images/IMG-20261029-WA0104.jpg');
 					}
 				}
 				$projImages = array_values(array_unique($projImages));
@@ -1841,13 +1841,19 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 		</div>
 		<div class="row">
 			<?php 
+			$authenticArticleFallbacks = [
+				1 => 'images/IMG-20261015-WA0054.jpg',
+				2 => 'images/IMG-20261029-WA0100.jpg',
+				3 => 'images/IMG-20261029-WA0105.jpg',
+			];
 			$artIdx = 1;
 			foreach ($articles as $art): 
-				$artImg = resolveImage($art['image'] ?? '', 'images/image_' . $artIdx . '.jpg');
+				$artFallback = $authenticArticleFallbacks[$artIdx] ?? 'images/IMG-20261015-WA0054.jpg';
+				$artImg = resolveImage($art['image'] ?? '', $artFallback);
 			?>
 				<div class="col-md-4 d-flex ftco-animate mb-4">
 					<div class="blog-entry align-self-stretch shadow-sm rounded overflow-hidden w-100 bg-white">
-						<a href="blog-single.php?id=<?= $art['id'] ?>" class="block-20" style="background-image: url('<?= htmlspecialchars($artImg) ?>'); height: 220px; display: block; background-size: cover; background-position: center;">
+						<a href="blog-single.php?id=<?= $art['id'] ?>" class="block-20" style="background-image: url('<?= htmlspecialchars($artImg) ?>'); height: 220px; display: block; background-size: cover; background-position: center 20%;">
 						</a>
 						<div class="text p-4 d-block">
 							<div class="meta mb-2">
