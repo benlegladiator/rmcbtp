@@ -37,9 +37,18 @@ $allServices = $stmt->fetchAll();
 		</div>
 		<div class="row">
 			<?php 
+			$authenticServiceFallbacks = [
+				1 => 'images/IMG-20261015-WA0129.jpg',
+				2 => 'images/IMG-20261029-WA0125.jpg',
+				3 => 'images/IMG-20261029-WA0105.jpg',
+				4 => 'images/IMG-20261029-WA0099.jpg',
+				5 => 'images/IMG-20261015-WA0054.jpg',
+				6 => 'images/IMG-20261029-WA0108.jpg',
+			];
 			$idx = 1;
 			foreach ($allServices as $srv): 
-				$srvImg = resolveImage($srv['image'] ?? '', 'images/services-' . $idx . '.jpg');
+				$fallbackSrvImg = $authenticServiceFallbacks[$idx] ?? 'images/IMG-20261015-WA0129.jpg';
+				$srvImg = resolveImage($srv['image'] ?? '', $fallbackSrvImg);
 			?>
 				<div class="col-lg-4 col-md-6 d-flex ftco-animate mb-4">
 					<div class="card border-0 shadow-sm w-100 rounded overflow-hidden d-flex flex-column justify-content-between bg-white">

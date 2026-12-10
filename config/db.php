@@ -180,25 +180,31 @@ function getDBConnection() {
         }
     } catch (Exception $e) {}
 
-    // Mise à jour unique des images des services pour remplacer les photos génériques par des clichés authentiques RMC BTP
+    // Mise à jour unique des images des services pour remplacer les photos génériques ou absentes par des clichés authentiques RMC BTP
     try {
-        $srvFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'services_images_authentic_v2' LIMIT 1");
+        $srvFlag = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'services_images_authentic_v3' LIMIT 1");
         $srvFlag->execute();
         if ($srvFlag->fetchColumn() !== '1') {
-            $byOldImg = [
-                '%services-1%' => 'images/IMG-20261015-WA0129.jpg',
-                '%services-2%' => 'images/IMG-20261029-WA0125.jpg',
-                '%services-3%' => 'images/IMG-20261029-WA0105.jpg',
-                '%services-4%' => 'images/IMG-20261029-WA0099.jpg',
-                '%services-5%' => 'images/IMG-20261015-WA0054.jpg',
-                '%services-6%' => 'images/IMG-20261029-WA0108.jpg',
-                '%_JMP6286%'   => 'images/IMG-20261029-WA0125.jpg',
+            $authenticByOrder = [
+                'images/IMG-20261015-WA0129.jpg',
+                'images/IMG-20261029-WA0125.jpg',
+                'images/IMG-20261029-WA0105.jpg',
+                'images/IMG-20261029-WA0099.jpg',
+                'images/IMG-20261015-WA0054.jpg',
+                'images/IMG-20261029-WA0108.jpg',
             ];
-            $uStmt = $pdo->prepare("UPDATE services SET image = ? WHERE image LIKE ?");
-            foreach ($byOldImg as $pattern => $imgPath) {
-                $uStmt->execute([$imgPath, $pattern]);
+            $allSrv = $pdo->query("SELECT id, image FROM services ORDER BY sort_order ASC, id ASC")->fetchAll(PDO::FETCH_ASSOC);
+            $uStmt = $pdo->prepare("UPDATE services SET image = ? WHERE id = ?");
+            foreach ($allSrv as $i => $sRow) {
+                $curImg = ltrim(preg_replace('/\?.*$/', '', (string)$sRow['image']), '/');
+                $isGeneric = (strpos($curImg, 'services-') !== false || strpos($curImg, '_JMP6286') !== false);
+                $isMissing = ($curImg === '' || !file_exists(__DIR__ . '/../' . $curImg));
+                if ($isGeneric || $isMissing) {
+                    $newImg = $authenticByOrder[$i % count($authenticByOrder)];
+                    $uStmt->execute([$newImg, $sRow['id']]);
+                }
             }
-            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('services_images_authentic_v2', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
+            $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('services_images_authentic_v3', '1') ON DUPLICATE KEY UPDATE setting_value = '1'")->execute();
         }
     } catch (Exception $e) {}
 
