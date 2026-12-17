@@ -58,15 +58,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_visual'])) {
     } else {
         $imageUrl = 'images/bg_1.jpg';
         if (isset($_FILES['visual_file']) && $_FILES['visual_file']['error'] === UPLOAD_ERR_OK) {
-            $upDir = __DIR__ . '/../uploads/visuals/';
-            if (!is_dir($upDir)) {
-                @mkdir($upDir, 0777, true);
-            }
             $ext = strtolower(pathinfo($_FILES['visual_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'])) {
                 $filename = 'vis_' . preg_replace('/[^a-zA-Z0-9_-]/', '', $newPageSlug) . '_' . $newSectionKey . '_' . time() . '.' . $ext;
-                if (move_uploaded_file($_FILES['visual_file']['tmp_name'], $upDir . $filename)) {
-                    $imageUrl = 'uploads/visuals/' . $filename;
+                $savedUrl = savePersistentUpload($_FILES['visual_file']['tmp_name'], 'visuals', $filename);
+                if ($savedUrl !== false) {
+                    $imageUrl = $savedUrl;
                 }
             }
         }
@@ -128,22 +125,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_visual'])) {
                     if (isset($_FILES['visual_file']) && $_FILES['visual_file']['error'] !== UPLOAD_ERR_NO_FILE) {
                         $fileError = $_FILES['visual_file']['error'];
                         if ($fileError === UPLOAD_ERR_OK) {
-                            $upDir = __DIR__ . '/../uploads/visuals/';
-                            if (!is_dir($upDir)) {
-                                @mkdir($upDir, 0777, true);
-                            }
-
                             $ext = strtolower(pathinfo($_FILES['visual_file']['name'], PATHINFO_EXTENSION));
                             if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'])) {
                                 $cleanSlug = preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$current['page_slug']);
                                 $cleanKey = preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$current['section_key']);
                                 $filename = 'vis_' . $cleanSlug . '_' . $cleanKey . '_' . time() . '.' . $ext;
-                                $dest = $upDir . $filename;
+                                $savedUrl = savePersistentUpload($_FILES['visual_file']['tmp_name'], 'visuals', $filename);
 
-                                if (move_uploaded_file($_FILES['visual_file']['tmp_name'], $dest)) {
-                                    $newImageUrl = 'uploads/visuals/' . $filename;
+                                if ($savedUrl !== false) {
+                                    $newImageUrl = $savedUrl;
                                 } else {
-                                    $error = "Échec de l'enregistrement de l'image. Vérifiez les permissions du dossier uploads/visuals/.";
+                                    $error = "Échec de l'enregistrement de l'image dans le stockage persistant.";
                                 }
                             } else {
                                 $error = "Format d'image non valide. Veuillez utiliser JPG, JPEG, PNG, WEBP ou SVG.";
@@ -178,17 +170,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_service_visual
     if ($serviceId > 0 && isset($_FILES['service_file'])) {
         $fileError = $_FILES['service_file']['error'];
         if ($fileError === UPLOAD_ERR_OK) {
-            $upDir = __DIR__ . '/../uploads/services/';
-            if (!is_dir($upDir)) @mkdir($upDir, 0777, true);
             $ext = strtolower(pathinfo($_FILES['service_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'svg'])) {
                 $destName = 'srv_' . $serviceId . '_' . time() . '.' . $ext;
-                if (move_uploaded_file($_FILES['service_file']['tmp_name'], $upDir . $destName)) {
-                    $pdo->prepare("UPDATE services SET image = ? WHERE id = ?")->execute(['uploads/services/' . $destName, $serviceId]);
+                $savedUrl = savePersistentUpload($_FILES['service_file']['tmp_name'], 'services', $destName);
+                if ($savedUrl !== false) {
+                    $pdo->prepare("UPDATE services SET image = ? WHERE id = ?")->execute([$savedUrl, $serviceId]);
                     header("Location: visuals.php?page_slug=" . urlencode((string)$filterPage) . "&saved=1#srv_card_" . $serviceId);
                     exit;
                 } else {
-                    $error = "Échec du transfert vers uploads/services/. Vérifiez les permissions d'écriture.";
+                    $error = "Échec du transfert vers le stockage persistant des services.";
                 }
             } else {
                 $error = "Format d'image non valide pour le service (JPG, PNG, WEBP acceptés).";
@@ -207,17 +198,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_project_visual
     if ($projectId > 0 && isset($_FILES['project_file'])) {
         $fileError = $_FILES['project_file']['error'];
         if ($fileError === UPLOAD_ERR_OK) {
-            $upDir = __DIR__ . '/../uploads/projects/';
-            if (!is_dir($upDir)) @mkdir($upDir, 0777, true);
             $ext = strtolower(pathinfo($_FILES['project_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'svg'])) {
                 $destName = 'proj_' . $projectId . '_' . time() . '.' . $ext;
-                if (move_uploaded_file($_FILES['project_file']['tmp_name'], $upDir . $destName)) {
-                    $pdo->prepare("UPDATE projects SET main_image = ? WHERE id = ?")->execute(['uploads/projects/' . $destName, $projectId]);
+                $savedUrl = savePersistentUpload($_FILES['project_file']['tmp_name'], 'projects', $destName);
+                if ($savedUrl !== false) {
+                    $pdo->prepare("UPDATE projects SET main_image = ? WHERE id = ?")->execute([$savedUrl, $projectId]);
                     header("Location: visuals.php?page_slug=" . urlencode((string)$filterPage) . "&saved=1#proj_card_" . $projectId);
                     exit;
                 } else {
-                    $error = "Échec du transfert vers uploads/projects/. Vérifiez les permissions d'écriture.";
+                    $error = "Échec du transfert vers le stockage persistant des projets.";
                 }
             } else {
                 $error = "Format d'image non valide pour le projet (JPG, PNG, WEBP acceptés).";
@@ -234,8 +224,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_project_visual
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_project_gallery'])) {
     $projectId = (int)($_POST['project_id'] ?? 0);
     if ($projectId > 0 && isset($_FILES['gallery_files']) && !empty($_FILES['gallery_files']['name'][0])) {
-        $upDir = __DIR__ . '/../uploads/projects/';
-        if (!is_dir($upDir)) @mkdir($upDir, 0777, true);
         $fileCount = count($_FILES['gallery_files']['name']);
         $insStmt = $pdo->prepare("INSERT INTO project_gallery (project_id, image_url, caption, created_at) VALUES (?, ?, ?, NOW())");
         $added = 0;
@@ -245,8 +233,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_project_galler
                 $ext = strtolower(pathinfo($_FILES['gallery_files']['name'][$i], PATHINFO_EXTENSION));
                 if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
                     $galName = 'gal_' . $projectId . '_' . time() . '_' . rand(100, 999) . '.' . $ext;
-                    if (move_uploaded_file($_FILES['gallery_files']['tmp_name'][$i], $upDir . $galName)) {
-                        $insStmt->execute([$projectId, 'uploads/projects/' . $galName, '']);
+                    $savedUrl = savePersistentUpload($_FILES['gallery_files']['tmp_name'][$i], 'projects', $galName);
+                    if ($savedUrl !== false) {
+                        $insStmt->execute([$projectId, $savedUrl, '']);
                         $added++;
                     } else {
                         $failed++;
@@ -274,9 +263,9 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete_gal_img') {
         $rImg = $stmtImg->fetch();
         $targetProjId = $rImg ? (int)$rImg['project_id'] : 0;
         if ($rImg && !empty($rImg['image_url'])) {
-            $fPath = __DIR__ . '/../' . ltrim(preg_replace('/\?.*$/', '', $rImg['image_url']), '/');
-            if (file_exists($fPath) && strpos($fPath, 'uploads/projects/') !== false) {
-                @unlink($fPath);
+            $diskPath = resolveMediaDiskPath($rImg['image_url']);
+            if ($diskPath && is_file($diskPath)) {
+                @unlink($diskPath);
             }
         }
         $pdo->prepare("DELETE FROM project_gallery WHERE id = ?")->execute([$imgId]);
@@ -291,17 +280,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_article_visual
     if ($articleId > 0 && isset($_FILES['article_file'])) {
         $fileError = $_FILES['article_file']['error'];
         if ($fileError === UPLOAD_ERR_OK) {
-            $upDir = __DIR__ . '/../uploads/articles/';
-            if (!is_dir($upDir)) @mkdir($upDir, 0777, true);
             $ext = strtolower(pathinfo($_FILES['article_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'svg'])) {
                 $destName = 'art_' . $articleId . '_' . time() . '.' . $ext;
-                if (move_uploaded_file($_FILES['article_file']['tmp_name'], $upDir . $destName)) {
-                    $pdo->prepare("UPDATE articles SET image = ? WHERE id = ?")->execute(['uploads/articles/' . $destName, $articleId]);
+                $savedUrl = savePersistentUpload($_FILES['article_file']['tmp_name'], 'articles', $destName);
+                if ($savedUrl !== false) {
+                    $pdo->prepare("UPDATE articles SET image = ? WHERE id = ?")->execute([$savedUrl, $articleId]);
                     header("Location: visuals.php?page_slug=" . urlencode((string)$filterPage) . "&saved=1#art_card_" . $articleId);
                     exit;
                 } else {
-                    $error = "Échec du transfert vers uploads/articles/. Vérifiez les permissions d'écriture.";
+                    $error = "Échec du transfert vers le stockage persistant des articles.";
                 }
             } else {
                 $error = "Format d'image non valide pour l'article (JPG, PNG, WEBP acceptés).";
@@ -567,21 +555,11 @@ try {
                       <!-- Prévisualisation de l'image avec son cadrage réel -->
                       <div class="position-relative" style="height: 200px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; overflow: hidden;">
                         <?php 
-                          $imgRaw = ltrim(preg_replace('/\?.*$/', '', (string)($item['image_url'] ?? '')), '/');
-                          $fullPath = __DIR__ . '/../' . $imgRaw;
-                          $isMissingOnDisk = (!empty($imgRaw) && !preg_match('/^https?:\/\//i', $imgRaw) && !file_exists($fullPath));
-                          if (empty($imgRaw) || $isMissingOnDisk) {
-                              $defRaw = ltrim(preg_replace('/\?.*$/', '', (string)($item['default_url'] ?? '')), '/');
-                              if (!empty($defRaw) && file_exists(__DIR__ . '/../' . $defRaw)) {
-                                  $imgRaw = $defRaw;
-                                  $fullPath = __DIR__ . '/../' . $defRaw;
-                              } else {
-                                  $imgRaw = 'images/bg_1.jpg';
-                                  $fullPath = __DIR__ . '/../images/bg_1.jpg';
-                              }
-                          }
-                          $imgSrc = '../' . $imgRaw;
-                          $imgVersion = file_exists($fullPath) ? filemtime($fullPath) : (!empty($item['updated_at']) ? strtotime($item['updated_at']) : 1);
+                          $rawPreviewVal = (string)($item['image_url'] ?? '');
+                          $isPersistentMedia = (stripos($rawPreviewVal, 'media.php?f=') !== false || stripos(ltrim($rawPreviewVal, '/'), 'uploads/') === 0);
+                          $isMissingOnDisk = ($rawPreviewVal !== '' && !preg_match('/^https?:\/\//i', $rawPreviewVal) && ($isPersistentMedia ? resolveMediaDiskPath($rawPreviewVal) === null : !file_exists(__DIR__ . '/../' . ltrim(preg_replace('/\?.*$/', '', $rawPreviewVal), '/'))));
+                          $resolvedAdminImg = resolveImage($rawPreviewVal, !empty($item['default_url']) ? $item['default_url'] : 'images/bg_1.jpg');
+                          $imgSrc = '../' . ltrim($resolvedAdminImg, '/');
                           $focal = !empty($item['focal_point']) ? $item['focal_point'] : 'center top';
                         ?>
                         <?php if ($isMissingOnDisk): ?>
@@ -589,7 +567,7 @@ try {
                             <i class="fa fa-exclamation-triangle mr-1"></i> Fichier absent sur ce serveur — Re-téléversez l'image ici.
                           </div>
                         <?php endif; ?>
-                        <img src="<?php echo htmlspecialchars((string)$imgSrc); ?>?v=<?php echo $imgVersion; ?>" 
+                        <img src="<?php echo htmlspecialchars((string)$imgSrc); ?>" 
                              alt="<?php echo htmlspecialchars((string)($item['title'] ?? 'Visuel')); ?>"
                              id="preview_img_<?php echo $item['id']; ?>"
                              loading="lazy"

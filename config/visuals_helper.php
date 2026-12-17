@@ -479,8 +479,9 @@ function initPageVisualsTable($pdo, $forceSync = false) {
                 if ($curr) {
                     $currImg = ltrim(preg_replace('/\?.*$/', '', $curr['image_url']), '/');
                     $fullP = __DIR__ . '/../' . $currImg;
+                    $existsOnDisk = (function_exists('resolveMediaDiskPath') && resolveMediaDiskPath($curr['image_url']) !== null) || file_exists($fullP);
                     // Si l'image pointe sur un vieux doublon ou fichier manquant
-                    if (empty($currImg) || !file_exists($fullP) || 
+                    if (empty($currImg) || !$existsOnDisk || 
                         ($d['section_key'] === 'hero_slide_3' && strpos($currImg, 'WA0098') !== false) ||
                         ($d['section_key'] === 'ecosystem_btp' && strpos($currImg, '_JMP6225') !== false) ||
                         ($d['section_key'] === 'ecosystem_btp' && strpos($currImg, 'WA0099') !== false) ||
@@ -554,20 +555,39 @@ function getPageVisuals($pdo, $pageSlug) {
  */
 function getVisualInfo($pageVisuals, $sectionKey, $defaultUrl = '', $defaultFocal = 'center top') {
     if (isset($pageVisuals[$sectionKey]) && !empty($pageVisuals[$sectionKey]['image_url'])) {
-        $rawUrl = $pageVisuals[$sectionKey]['image_url'];
-        $cleanUrl = preg_replace('/\?.*$/', '', $rawUrl);
-        $isRemote = preg_match('/^https?:\/\//i', $cleanUrl);
-        $fullPath = __DIR__ . '/../' . ltrim($cleanUrl, '/');
+        $rawUrl = trim((string)$pageVisuals[$sectionKey]['image_url']);
+        $focal = $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal;
+        $title = $pageVisuals[$sectionKey]['title'] ?? '';
 
-        // Si le fichier local (ex: uploads/visuals/...) n'existe pas sur ce serveur, basculer sur l'image par défaut
-        if ($isRemote || file_exists($fullPath)) {
-            $ver = $isRemote ? 1 : filemtime($fullPath);
-            return [
-                'url' => $isRemote ? $cleanUrl : ($cleanUrl . '?v=' . $ver),
-                'raw_url' => $cleanUrl,
-                'focal' => $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal,
-                'title' => $pageVisuals[$sectionKey]['title'] ?? ''
-            ];
+        if (function_exists('resolveMediaDiskPath') && (stripos($rawUrl, 'media.php?f=') !== false || stripos(ltrim($rawUrl, '/'), 'uploads/') === 0)) {
+            $diskMedia = resolveMediaDiskPath($rawUrl);
+            if ($diskMedia !== null) {
+                if (preg_match('#^/?media\.php\?f=([^&]+)#i', $rawUrl, $m)) {
+                    $rel = urldecode($m[1]);
+                } else {
+                    $rel = substr(ltrim(preg_replace('/\?.*$/', '', $rawUrl), '/'), strlen('uploads/'));
+                }
+                return [
+                    'url' => 'media.php?f=' . $rel . '&v=' . filemtime($diskMedia),
+                    'raw_url' => 'media.php?f=' . $rel,
+                    'focal' => $focal,
+                    'title' => $title
+                ];
+            }
+        } else {
+            $cleanUrl = preg_replace('/\?.*$/', '', $rawUrl);
+            $isRemote = preg_match('/^https?:\/\//i', $cleanUrl);
+            $fullPath = __DIR__ . '/../' . ltrim($cleanUrl, '/');
+
+            if ($isRemote || file_exists($fullPath)) {
+                $ver = $isRemote ? 1 : filemtime($fullPath);
+                return [
+                    'url' => $isRemote ? $cleanUrl : ($cleanUrl . '?v=' . $ver),
+                    'raw_url' => $cleanUrl,
+                    'focal' => $focal,
+                    'title' => $title
+                ];
+            }
         }
 
         // Fallback sur default_url stocké en BDD si disponible et présent sur le disque
@@ -577,8 +597,8 @@ function getVisualInfo($pageVisuals, $sectionKey, $defaultUrl = '', $defaultFoca
             return [
                 'url' => $dbDefault . '?v=' . $ver,
                 'raw_url' => $dbDefault,
-                'focal' => $pageVisuals[$sectionKey]['focal_point'] ?: $defaultFocal,
-                'title' => $pageVisuals[$sectionKey]['title'] ?? ''
+                'focal' => $focal,
+                'title' => $title
             ];
         }
     }

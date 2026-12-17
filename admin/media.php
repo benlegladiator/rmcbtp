@@ -12,14 +12,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['update_projec
 
     // Si téléversement d'un fichier MP4 local
     if (isset($_FILES['video_file']) && $_FILES['video_file']['error'] === UPLOAD_ERR_OK) {
-        $upDir = __DIR__ . '/../uploads/media/';
-        if (!is_dir($upDir)) mkdir($upDir, 0777, true);
         $ext = strtolower(pathinfo($_FILES['video_file']['name'], PATHINFO_EXTENSION));
         if (in_array($ext, ['mp4', 'webm', 'mov'])) {
             $newName = 'vid_' . time() . '_' . rand(100, 999) . '.' . $ext;
-            $dest = $upDir . $newName;
-            if (move_uploaded_file($_FILES['video_file']['tmp_name'], $dest)) {
-                $videoUrl = 'uploads/media/' . $newName;
+            $savedUrl = savePersistentUpload($_FILES['video_file']['tmp_name'], 'media', $newName);
+            if ($savedUrl !== false) {
+                $videoUrl = $savedUrl;
             } else {
                 $error = "Échec du téléversement du fichier vidéo.";
             }
@@ -50,20 +48,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !isset($_POST['update_proje
     $category = trim($_POST['category'] ?? 'chantier');
 
     if ($mediaType === 'image' && isset($_FILES['media_file']) && $_FILES['media_file']['error'] === UPLOAD_ERR_OK) {
-        $upDir = __DIR__ . '/../uploads/media/';
-        if (!is_dir($upDir)) mkdir($upDir, 0777, true);
-
         $tmpName = $_FILES['media_file']['tmp_name'];
         $fileName = $_FILES['media_file']['name'];
         $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
         if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
             $newName = 'media_' . time() . '_' . rand(100, 999) . '.' . $ext;
-            $dest = $upDir . $newName;
+            $savedUrl = savePersistentUpload($tmpName, 'media', $newName);
 
-            if (move_uploaded_file($tmpName, $dest)) {
-                $fileUrl = 'uploads/media/' . $newName;
-                $fileSize = round(filesize($dest) / 1024) . ' Ko';
+            if ($savedUrl !== false) {
+                $fileUrl = $savedUrl;
+                $diskFile = resolveMediaDiskPath($savedUrl);
+                $fileSize = ($diskFile && is_file($diskFile)) ? (round(filesize($diskFile) / 1024) . ' Ko') : 'N/A';
 
                 $stmt = $pdo->prepare("INSERT INTO media (title, media_type, file_url, file_size, category) VALUES (?, ?, ?, ?, ?)");
                 $stmt->execute([$title, 'image', $fileUrl, $fileSize, $category]);
@@ -79,15 +75,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && !isset($_POST['update_proje
         
         // Option 1 : Fichier vidéo téléversé (MP4, WebM)
         if (isset($_FILES['video_file']) && $_FILES['video_file']['error'] === UPLOAD_ERR_OK) {
-            $upDir = __DIR__ . '/../uploads/media/';
-            if (!is_dir($upDir)) mkdir($upDir, 0777, true);
             $ext = strtolower(pathinfo($_FILES['video_file']['name'], PATHINFO_EXTENSION));
             if (in_array($ext, ['mp4', 'webm', 'mov'])) {
                 $newName = 'vid_' . time() . '_' . rand(100, 999) . '.' . $ext;
-                $dest = $upDir . $newName;
-                if (move_uploaded_file($_FILES['video_file']['tmp_name'], $dest)) {
-                    $videoUrl = 'uploads/media/' . $newName;
-                    $fileSize = round(filesize($dest) / (1024 * 1024), 1) . ' Mo';
+                $savedUrl = savePersistentUpload($_FILES['video_file']['tmp_name'], 'media', $newName);
+                if ($savedUrl !== false) {
+                    $videoUrl = $savedUrl;
+                    $diskFile = resolveMediaDiskPath($savedUrl);
+                    $fileSize = ($diskFile && is_file($diskFile)) ? (round(filesize($diskFile) / (1024 * 1024), 1) . ' Mo') : 'N/A';
                     $stmt = $pdo->prepare("INSERT INTO media (title, media_type, file_url, file_size, category) VALUES (?, ?, ?, ?, ?)");
                     $stmt->execute([$title, 'video', $videoUrl, $fileSize, $category]);
                     $success = "Fichier vidéo MP4 téléversé avec succès dans la médiathèque.";
@@ -115,8 +110,11 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete') {
     $stmt->execute([$id]);
     $media = $stmt->fetch();
     if ($media) {
-        if ($media['media_type'] === 'image' && file_exists(__DIR__ . '/../' . $media['file_url'])) {
-            @unlink(__DIR__ . '/../' . $media['file_url']);
+        if ($media['media_type'] === 'image') {
+            $diskPath = resolveMediaDiskPath($media['file_url']);
+            if ($diskPath && is_file($diskPath)) {
+                @unlink($diskPath);
+            }
         }
         $pdo->prepare("DELETE FROM media WHERE id = ?")->execute([$id]);
         $success = "Média supprimé de la médiathèque.";

@@ -355,6 +355,98 @@ function parseVideoEmbed($url) {
 }
 
 /**
+ * Retourne le dossier racine persistant pour les uploads (situé hors du dossier déployé par Git).
+ * En local : C:\xampp\htdocs\rmcbtp_uploads
+ * Sur Hostinger : /home/.../domains/.../rmcbtp_uploads
+ */
+function getPersistentUploadRoot() {
+    static $root = null;
+    if ($root !== null) {
+        return $root;
+    }
+
+    $external = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'rmcbtp_uploads';
+    if (!is_dir($external)) {
+        @mkdir($external, 0755, true);
+    }
+
+    if (is_dir($external) && is_writable($external)) {
+        $root = $external;
+        return $root;
+    }
+
+    // Repli sécurisé si l'hébergeur bloque l'accès au dossier parent (open_basedir)
+    $local = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads';
+    if (!is_dir($local)) {
+        @mkdir($local, 0755, true);
+    }
+    $root = $local;
+    return $root;
+}
+
+/**
+ * Enregistre un fichier uploadé dans le stockage persistant et retourne son URL passerelle.
+ */
+function savePersistentUpload($tmpName, $subFolder, $filename) {
+    $subFolder = trim(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$subFolder));
+    $filename = basename((string)$filename);
+    if ($subFolder === '' || $filename === '' || empty($tmpName)) {
+        return false;
+    }
+
+    $root = getPersistentUploadRoot();
+    $targetDir = $root . DIRECTORY_SEPARATOR . $subFolder;
+    if (!is_dir($targetDir)) {
+        @mkdir($targetDir, 0755, true);
+    }
+
+    $dest = $targetDir . DIRECTORY_SEPARATOR . $filename;
+    if (@move_uploaded_file($tmpName, $dest)) {
+        return 'media.php?f=' . $subFolder . '/' . $filename;
+    }
+    return false;
+}
+
+/**
+ * Résout le chemin physique sur disque d'un média (media.php?f=... ou uploads/...).
+ * Retourne null si le fichier n'existe pas.
+ */
+function resolveMediaDiskPath($path) {
+    $path = trim((string)$path);
+    if ($path === '') {
+        return null;
+    }
+
+    $rel = '';
+    if (preg_match('#^/?media\.php\?f=([^&]+)#i', $path, $m)) {
+        $rel = urldecode($m[1]);
+    } else {
+        $clean = preg_replace('/\?.*$/', '', $path);
+        $clean = ltrim(str_replace('\\', '/', $clean), '/');
+        if (strpos($clean, 'uploads/') === 0) {
+            $rel = substr($clean, strlen('uploads/'));
+        }
+    }
+
+    $rel = str_replace('\\', '/', ltrim($rel, '/'));
+    if ($rel === '' || strpos($rel, '..') !== false) {
+        return null;
+    }
+
+    $extPath = getPersistentUploadRoot() . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $rel);
+    if (is_file($extPath)) {
+        return $extPath;
+    }
+
+    $legacyPath = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $rel);
+    if (is_file($legacyPath)) {
+        return $legacyPath;
+    }
+
+    return null;
+}
+
+/**
  * Résolution des chemins d'images avec cache-busting automatique
  */
 function resolveImage($path, $fallback = 'images/bg_1.jpg') {
@@ -363,6 +455,18 @@ function resolveImage($path, $fallback = 'images/bg_1.jpg') {
     } elseif (preg_match('/^https?:\/\//i', $path)) {
         return $path;
     } else {
+        $diskMedia = resolveMediaDiskPath($path);
+        if ($diskMedia !== null) {
+            if (preg_match('#^/?media\.php\?f=([^&]+)#i', $path, $m)) {
+                return 'media.php?f=' . urldecode($m[1]) . '&v=' . filemtime($diskMedia);
+            }
+            $cleanNoQ = ltrim(preg_replace('/\?.*$/', '', (string)$path), '/');
+            if (strpos($cleanNoQ, 'uploads/') === 0) {
+                $rel = substr($cleanNoQ, strlen('uploads/'));
+                return 'media.php?f=' . $rel . '&v=' . filemtime($diskMedia);
+            }
+        }
+
         $cleaned = preg_replace('#^assets/images/#', 'images/', (string)$path);
         $cleaned = preg_replace('/\?.*$/', '', $cleaned);
         $cleaned = ltrim($cleaned, '/');
@@ -371,8 +475,8 @@ function resolveImage($path, $fallback = 'images/bg_1.jpg') {
         } elseif (file_exists(__DIR__ . '/../' . ltrim($path, '/'))) {
             $clean = preg_replace('/\?.*$/', '', ltrim($path, '/'));
         } else {
-            $base = basename($path);
-            if (file_exists(__DIR__ . '/../images/' . $base)) {
+            $base = basename(preg_replace('/\?.*$/', '', (string)$path));
+            if ($base !== '' && file_exists(__DIR__ . '/../images/' . $base)) {
                 $clean = 'images/' . $base;
             } else {
                 $clean = $fallback;

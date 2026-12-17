@@ -12,5 +12,7 @@ Thumbs.db
 scratch/
 
 feebtpsarl/
+uploads/*
+!uploads/**/.gitkeep
 *.zip
 *.sql

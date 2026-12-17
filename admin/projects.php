@@ -25,16 +25,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['save_project'
     $videoUrl = trim($_POST['video_url'] ?? '');
     $isFeatured = isset($_POST['is_featured']) ? 1 : 0;
 
-    // Gestion image upload
+    // Gestion image upload (stockage persistant hors dossier Git)
     $mainImage = $_POST['current_main_image'] ?? 'images/project-1.jpg';
     if (isset($_FILES['main_image_file']) && $_FILES['main_image_file']['error'] === UPLOAD_ERR_OK) {
-        $upDir = __DIR__ . '/../uploads/projects/';
-        if (!is_dir($upDir)) mkdir($upDir, 0777, true);
         $ext = strtolower(pathinfo($_FILES['main_image_file']['name'], PATHINFO_EXTENSION));
         if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
             $newName = 'proj_' . time() . '_' . rand(100, 999) . '.' . $ext;
-            if (move_uploaded_file($_FILES['main_image_file']['tmp_name'], $upDir . $newName)) {
-                $mainImage = 'uploads/projects/' . $newName;
+            $savedUrl = savePersistentUpload($_FILES['main_image_file']['tmp_name'], 'projects', $newName);
+            if ($savedUrl !== false) {
+                $mainImage = $savedUrl;
             }
         }
     }
@@ -54,8 +53,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['save_project'
 
         // Traitement de l'envoi de photos multiples pour la galerie (défilement automatique)
         if ($targetId > 0 && isset($_FILES['gallery_files']) && !empty($_FILES['gallery_files']['name'][0])) {
-            $upDir = __DIR__ . '/../uploads/projects/';
-            if (!is_dir($upDir)) @mkdir($upDir, 0777, true);
             $fileCount = count($_FILES['gallery_files']['name']);
             $insStmt = $pdo->prepare("INSERT INTO project_gallery (project_id, image_url, caption, created_at) VALUES (?, ?, ?, NOW())");
             $uploadedGalleryCount = 0;
@@ -64,8 +61,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['save_project'
                     $ext = strtolower(pathinfo($_FILES['gallery_files']['name'][$i], PATHINFO_EXTENSION));
                     if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
                         $galName = 'gal_' . $targetId . '_' . time() . '_' . rand(100, 999) . '.' . $ext;
-                        if (move_uploaded_file($_FILES['gallery_files']['tmp_name'][$i], $upDir . $galName)) {
-                            $insStmt->execute([$targetId, 'uploads/projects/' . $galName, '']);
+                        $savedUrl = savePersistentUpload($_FILES['gallery_files']['tmp_name'][$i], 'projects', $galName);
+                        if ($savedUrl !== false) {
+                            $insStmt->execute([$targetId, $savedUrl, '']);
                             $uploadedGalleryCount++;
                         }
                     }
@@ -89,9 +87,9 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete_gallery_image') {
         $stmtImg->execute([$imgId]);
         $rowImg = $stmtImg->fetch();
         if ($rowImg && !empty($rowImg['image_url'])) {
-            $fPath = __DIR__ . '/../' . ltrim(preg_replace('/\?.*$/', '', $rowImg['image_url']), '/');
-            if (file_exists($fPath) && strpos($fPath, 'uploads/projects/') !== false) {
-                @unlink($fPath);
+            $diskPath = resolveMediaDiskPath($rowImg['image_url']);
+            if ($diskPath && is_file($diskPath)) {
+                @unlink($diskPath);
             }
         }
         $pdo->prepare("DELETE FROM project_gallery WHERE id = ?")->execute([$imgId]);
