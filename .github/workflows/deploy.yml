@@ -27,9 +27,10 @@ jobs:
           sudo apt-get install -y -qq lftp
           lftp -u "$SFTP_USER","$SFTP_PASS" -p 65002 "sftp://$SFTP_HOST" << 'EOF'
           set sftp:auto-confirm yes
-          set net:max-retries 3
-          set net:timeout 30
-          mirror -R --verbose --parallel=4 \
+          set net:max-retries 5
+          set net:timeout 60
+          set net:reconnect-interval-base 5
+          mirror -R --verbose --parallel=2 \
             --exclude "^uploads/" \
             --exclude "^\.git" \
             --exclude-glob ".git*" \

@@ -69,6 +69,20 @@ function initWorksiteGalleryTable(PDO $pdo, array $featuredSeed = []): void {
                 }
             }
         }
+
+        // Import unique du catalogue photo_btp/ analysé et catégorisé (77 médias BTP)
+        $chkBtp = (int)$pdo->query("SELECT COUNT(*) FROM worksite_gallery WHERE image_url LIKE 'photo_btp/%'")->fetchColumn();
+        if ($chkBtp === 0) {
+            $catalog = getPhotoBtpCatalog();
+            $insBtp = $pdo->prepare("INSERT INTO worksite_gallery (image_url, media_type, title, category, description, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, 1)");
+            $ord = 1;
+            foreach ($catalog as $entry) {
+                $rel = 'photo_btp/' . $entry[0];
+                if (!file_exists(__DIR__ . '/../' . $rel)) continue;
+                $insBtp->execute([$rel, $entry[1], $entry[2], $entry[3], $entry[4], $ord++]);
+            }
+        }
+
         $initialized = true;
     } catch (Throwable $e) {
         // Ne pas bloquer le rendu public en cas d'erreur SQL transitoire
@@ -96,18 +110,103 @@ function getWorksiteGallery(PDO $pdo, array $featuredSeed = [], bool $onlyActive
 
 function getWorksiteGalleryCategories(): array {
     return [
+        'Immeubles & R+',
+        'Duplex & Villas',
+        'Dalles & Coffrage',
+        'Fondations & Terrassement',
         'Gros Œuvre',
-        'Fondations',
-        'Ferraillage',
-        'Coffrage',
+        'Finitions & Design',
+        'Plans & Études 3D',
+        'VRD & Aménagements',
+        'Équipes sur Site',
         'Second Œuvre',
         'Clés en Main',
         'Ouvrages Livrés',
-        'Équipes sur Site',
         'Chantiers & Terrain',
         'Ingénierie',
-        'VRD & Assainissement',
         'Sécurité BTP',
+    ];
+}
+
+function getPhotoBtpCatalog(): array {
+    return [
+        ['01_Post.jpg', 'image', 'Immeuble Hôtel R+5 (Vue 3D Perspective)', 'Immeubles & R+', 'Conception architecturale 3D d\'un complexe hôtelier R+5 avec balcons végétalisés et parking.'],
+        ['02.jpg', 'image', 'Immeuble Hôtel R+5 (Façade Principale 3D)', 'Immeubles & R+', 'Façade principale d\'immeuble R+5 avec parement bois, éclairage LED et entrée vitrée.'],
+        ['02_Post.jpg', 'image', 'Immeuble Hôtel R+5 (Vue Latérale 3D)', 'Immeubles & R+', 'Perspective latérale R+5 mettant en valeur les balcons vitrés et l\'habillage contemporain.'],
+        ['IMG-20260918-WA0000.jpg', 'image', 'Duplex R+1 Gros Œuvre & Toiture', 'Duplex & Villas', 'Vue aérienne par drone d\'un duplex R+1 avec couverture tôle bac posée et mur de clôture.'],
+        ['IMG-20261217-WA0024.jpg', 'image', 'Salon Moderne & Faux Plafond LED', 'Finitions & Design', 'Aménagement intérieur haut standing avec gorges lumineuses LED, parquet et habillage bois TV.'],
+        ['IMG-20261217-WA0029.jpg', 'image', 'Maçonnerie & Coffrage de Linteaux', 'Gros Œuvre', 'Coffrage bois et pose de linteaux au-dessus des murs en parpaings vibrés.'],
+        ['IMG-20261217-WA0030.jpg', 'image', 'Chaînage Haut & Ferraillage', 'Gros Œuvre', 'Réseau de poutres de chaînage armées en tête de mur avant coulage.'],
+        ['IMG-20261217-WA0031.jpg', 'image', 'Immeuble R+3 Commercial (Rendu 3D Nuit)', 'Immeubles & R+', 'Modélisation 3D d\'un immeuble R+3 avec commerces en RDC, balcons vitrés et terrasse.'],
+        ['IMG-20261217-WA0032.jpg', 'image', 'Immeuble R+3 sur Pilotis (Rendu 3D)', 'Immeubles & R+', 'Modélisation 3D d\'immeuble R+3 avec parking couvert en rez-de-chaussée et toit-terrasse.'],
+        ['IMG-20261217-WA0033.jpg', 'image', 'Immeuble R+2 Finitions & Ferronnerie', 'Immeubles & R+', 'Immeuble R+2 enduit avec garde-corps en fer forgé, grilles de sécurité et toiture posée.'],
+        ['IMG-20261217-WA0034.jpg', 'image', 'Équipe Technique sur Coffrage de Dalle', 'Dalles & Coffrage', 'Supervision technique directe sur le coffrage bois et poutrelles avant coulage de dalle.'],
+        ['IMG-20261217-WA0035.jpg', 'image', 'Immeuble R+2 en Élévation & Coulage', 'Immeubles & R+', 'Échafaudage de chantier et bétonnage en hauteur sur un immeuble R+2.'],
+        ['IMG-20261217-WA0036.jpg', 'image', 'Véranda & Plafond Staff Étoilé LED', 'Finitions & Design', 'Entrée carrelée en grès cérame marbré, parement pierre et faux plafond décoratif LED.'],
+        ['IMG-20261217-WA0037.jpg', 'image', 'Élévation Murs & Poteaux Béton Armé', 'Gros Œuvre', 'Montage de cloisons en parpaings et poteaux raidisseurs en béton armé.'],
+        ['IMG-20261217-WA0038.jpg', 'image', 'Immeuble R+2 Gros Œuvre & Étaiement', 'Immeubles & R+', 'Structure complète d\'un immeuble R+2 avec étaiement de dalle et élévation du dernier niveau.'],
+        ['IMG-20261217-WA0039.jpg', 'image', 'Couloir Staff LED & Carrelage Marbré', 'Finitions & Design', 'Faux plafond en staff avec gorges LED bleues, portes sculptées et carrelage brillant.'],
+        ['IMG-20261217-WA0040.jpg', 'image', 'Immeuble R+4 Contemporain (Rendu 3D)', 'Immeubles & R+', 'Modélisation 3D d\'immeuble R+4 avec attique, garde-corps vitrés et parement brique.'],
+        ['IMG-20261217-WA0041.jpg', 'image', 'Finitions Intérieures & Carrelage', 'Finitions & Design', 'Pose de carrelage grand format, corniches staff et peinture intérieure.'],
+        ['IMG-20261217-WA0042.jpg', 'image', 'Enduit & Peinture Façade sur Échafaudage', 'Finitions & Design', 'Application d\'enduit et peinture extérieure en hauteur sur échafaudage.'],
+        ['IMG-20261217-WA0043.jpg', 'image', 'Fouilles en Rigole & Implantation', 'Fondations & Terrassement', 'Creusement des tranchées de fondation au cordeau sur terrain en pente.'],
+        ['IMG-20261217-WA0044.jpg', 'image', 'Ferraillage de Semelles en Fouille', 'Fondations & Terrassement', 'Mise en place des cages d\'armatures pour semelles isolées et amorces de poteaux.'],
+        ['IMG-20261217-WA0045.jpg', 'image', 'Soubassement & Chaînage Bas en Fondation', 'Fondations & Terrassement', 'Élévation des agglos de fondation et armatures de longrine en tranchée.'],
+        ['IMG-20261217-WA0046.jpg', 'image', 'Plan Architectural 2D d\'Immeuble', 'Plans & Études 3D', 'Plan d\'aménagement multi-appartements avec distribution des pièces et cotations.'],
+        ['IMG-20261217-WA0047.jpg', 'image', 'Plan 2D Duplex / Appartements Jumelés', 'Plans & Études 3D', 'Plan détaillé de distribution intérieure pour appartements symétriques avec balcons.'],
+        ['IMG-20261217-WA0048.jpg', 'image', 'Duplex R+1 Gros Œuvre & Escalier Béton', 'Duplex & Villas', 'Dalle intermédiaire coulée, escalier béton et élévation des poteaux de l\'étage R+1.'],
+        ['IMG-20261217-WA0049.jpg', 'image', 'Maçonnerie de Soubassement', 'Fondations & Terrassement', 'Montage des murs de fondation en agglos pleins avec réglage au cordeau.'],
+        ['IMG-20261217-WA0050.jpg', 'image', 'Direction & Équipe au Siège Social', 'Équipes sur Site', 'Rencontre de coordination de la Direction Générale et des ingénieurs.'],
+        ['IMG-20261217-WA0051.jpg', 'image', 'Suite Parentale & Habillage Mural 3D', 'Finitions & Design', 'Aménagement de chambre luxe avec tête de lit capitonnée, parement noir & or et carrelage.'],
+        ['IMG-20261217-WA0052.jpg', 'image', 'Fondations & Coffrage de Longrines', 'Fondations & Terrassement', 'Inspection des fouilles de semelles, armatures d\'attente et coffrage de soubassement.'],
+        ['IMG-20261217-WA0053.jpg', 'image', 'Tranchées & Implantation de Fondation', 'Fondations & Terrassement', 'Vérification de l\'alignement des fouilles et approvisionnement en parpaings.'],
+        ['IMG-20261217-WA0054.jpg', 'image', 'Coffrage de Poteau d\'Angle en Fondation', 'Fondations & Terrassement', 'Coffrage bois et réglage des aciers verticaux sur mur de soubassement.'],
+        ['IMG-20261217-WA0055.jpg', 'image', 'Réunion Direction Générale & Ingénieurs', 'Équipes sur Site', 'Photo officielle de la Direction et des responsables techniques devant le panneau des réalisations.'],
+        ['IMG-20261217-WA0056.jpg', 'image', 'Villa Duplex R+1 Contemporaine (Rendu 3D)', 'Duplex & Villas', 'Conception 3D de villa duplex moderne avec grande baie vitrée centrale et terrasse pergola.'],
+        ['IMG-20261217-WA0057.jpg', 'image', 'Duplex R+1 Façade Pierre & Verre (3D)', 'Duplex & Villas', 'Modélisation 3D de duplex R+1 à toit plat, parement pierre et éclairage extérieur.'],
+        ['IMG-20261217-WA0058.jpg', 'image', 'Duplex R+1 Verrière Escalier (Rendu 3D)', 'Duplex & Villas', 'Perspective 3D de duplex moderne avec verrière d\'escalier et balcon vitré.'],
+        ['IMG-20261217-WA0059.jpg', 'image', 'Immeuble R+2 Enduit & Château d\'Eau', 'Immeubles & R+', 'Immeuble R+2 enduit avec tour support de cuves d\'eau et toiture bac posée.'],
+        ['IMG-20261217-WA0060.jpg', 'image', 'Coffrage Longrines & Ferraillage Fondation', 'Fondations & Terrassement', 'Supervision technique du coffrage de longrines et ferraillage d\'attente.'],
+        ['IMG-20261217-WA0061.jpg', 'image', 'Briefing Technique au Bureau d\'Études', 'Équipes sur Site', 'Réunion hebdomadaire de suivi de chantier et d\'études techniques avec la Direction.'],
+        ['IMG-20261217-WA0062.jpg', 'image', 'Villa R+2 avec Terrasse Lounge (3D)', 'Duplex & Villas', 'Conception 3D de villa R+2 avec terrasse panoramique aménagée en toiture.'],
+        ['IMG-20261217-WA0063.jpg', 'image', 'Équipe Technique devant Villa Livrée', 'Équipes sur Site', 'Équipe d\'ingénieurs et de chantier en EPI devant une façade moderne vitrée.'],
+        ['IMG-20261217-WA0064.jpg', 'image', 'Duplex R+1 Contemporain Livré Clé en Main', 'Duplex & Villas', 'Contrôle final devant un duplex R+1 achevé avec clôture design et menuiserie aluminium.'],
+        ['IMG-20261217-WA0065.jpg', 'image', 'Mur TV Marbre, Tasseaux Bois & LED', 'Finitions & Design', 'Salon moderne avec habillage marbre rétroéclairé LED, tasseaux bois et faux plafond.'],
+        ['IMG-20261217-WA0066.jpg', 'image', 'Carrelage, Staff & Peinture Intérieure', 'Finitions & Design', 'Pose de carrelage géométrique, corniches en staff et peinture de finition.'],
+        ['IMG-20261217-WA0067.jpg', 'image', 'Salon Double Hauteur & Parement Pierre', 'Finitions & Design', 'Mur d\'accent en pierre naturelle toute hauteur avec grande baie vitrée.'],
+        ['IMG-20261217-WA0068.jpg', 'image', 'Villa Plain-Pied Colonnes & Cour Pavée', 'Duplex & Villas', 'Villa achevée avec porche à colonnes, éclairage LED de marches et cour en pavés.'],
+        ['IMG-20261217-WA0069.jpg', 'image', 'Mur de Clôture & Poteaux de Soubassement', 'Gros Œuvre', 'Élévation du mur d\'enceinte en parpaings avec poteaux béton armé.'],
+        ['IMG-20261217-WA0070.jpg', 'image', 'Lecture de Plans sur Chantier', 'Équipes sur Site', 'Équipe d\'ingénieurs et chefs de chantier analysant les plans d\'exécution sur le terrain.'],
+        ['IMG-20261217-WA0071.jpg', 'image', 'Séjour Double Hauteur Pierre & LED', 'Finitions & Design', 'Mur en parement pierre avec niches éclairées LED et baies vitrées panoramiques.'],
+        ['IMG-20261217-WA0072.jpg', 'image', 'Villa Contemporaine avec Terrasse Toit (3D)', 'Duplex & Villas', 'Conception 3D de villa plain-pied moderne avec escalier colimaçon menant à la terrasse.'],
+        ['IMG-20261217-WA0073.jpg', 'image', 'Staff Décoratif & Poteau Cannelé', 'Finitions & Design', 'Finition de séjour avec poteau décoratif cannelé, faux plafond staff et œils-de-bœuf.'],
+        ['IMG-20261217-WA0074.jpg', 'image', 'Événement & Vie d\'Entreprise', 'Équipes sur Site', 'Moments de convivialité et représentation officielle de l\'équipe.'],
+        ['IMG-20261217-WA0075.jpg', 'image', 'Façade Villa Colonnes & Pavés', 'Duplex & Villas', 'Détail de façade texturée, colonnade néo-classique et perron carrelé.'],
+        ['IMG-20261217-WA0076.jpg', 'image', 'Béton Imprimé & Dallage Extérieur', 'VRD & Aménagements', 'Réalisation d\'allée et cour en béton imprimé façon pavés au moule.'],
+        ['IMG-20261217-WA0077.jpg', 'image', 'Meuble TV Marbre & Tasseaux Gris', 'Finitions & Design', 'Habillage mural rainuré gris, panneau marbre rétroéclairé et vitrine vitrée.'],
+        ['IMG-20261217-WA0078.jpg', 'image', 'Coffrage & Ferraillage de Longrines', 'Fondations & Terrassement', 'Armatures de longrines posées dans les coffrages bois au-dessus des puits de fondation.'],
+        ['IMG-20261217-WA0079.jpg', 'image', 'Pose Hourdis & Poutrelles de Dalle', 'Dalles & Coffrage', 'Plancher à corps creux (hourdis) et armatures de poutres prêtes pour le coulage de dalle.'],
+        ['IMG-20261217-WA0080.jpg', 'image', 'Mur TV Marbre Blanc & Niche LED', 'Finitions & Design', 'Meuble suspendu épuré avec encadrement marbre rétroéclairé et étagères éclairées.'],
+        ['IMG-20261217-WA0081.jpg', 'image', 'Élévation Murs & Poteaux sur Dalle', 'Gros Œuvre', 'Montage des murs de l\'étage R+1 sur dalle coulée avec poteaux en béton armé.'],
+        ['IMG-20261217-WA0082.jpg', 'image', 'Contrôle Plancher Hourdis Avant Coulage', 'Dalles & Coffrage', 'Vérification technique du plancher à hourdis et des attentes de poteaux avant bétonnage.'],
+        ['IMG-20261217-WA0083.jpg', 'image', 'Duplex R+1 avec Escalier Extérieur Livré', 'Duplex & Villas', 'Duplex R+1 achevé avec façade bicolore, garde-corps métallique et escalier extérieur.'],
+        ['IMG-20261217-WA0084.jpg', 'image', 'Habillage TV Bois, Marbre & Bar Vitré', 'Finitions & Design', 'Salon contemporain avec tasseaux bois, marbre gris LED et vitrine bar intégrée.'],
+        ['IMG-20261217-WA0085.jpg', 'image', 'Salon Staff, Arche & Lustre Cristal', 'Finitions & Design', 'Plafond en staff décoratif à caissons et gorges LED chaudes avec parement pierre.'],
+        ['IMG-20261217-WA0086.jpg', 'image', 'Maçonnerie en Cours & Étaiement', 'Gros Œuvre', 'Élévation des murs en parpaings au cordeau avec contreventement provisoire.'],
+        ['IMG-20261217-WA0087.jpg', 'image', 'Cuisine Équipée Sous Escalier & Faïence', 'Finitions & Design', 'Aménagement de cuisine moderne avec placards sur-mesure, crédence marbrée et luminaires.'],
+        ['IMG-20261217-WA0088.jpg', 'image', 'Coulage de Dalle Béton en Direct', 'Dalles & Coffrage', 'Bétonnage continu de plancher à hourdis avec treillis soudé sous supervision technique.'],
+        ['VID-20261217-WA0089.mp4', 'video', 'Visite Plancher Hourdis & Dalle (Vidéo)', 'Dalles & Coffrage', 'Inspection vidéo complète d\'une dalle à hourdis prête au coulage avec gaines et ferraillage.'],
+        ['IMG-20261217-WA0090.jpg', 'image', 'Équipe Technique & Direction sur Terrain', 'Équipes sur Site', 'Équipe complète avec plans d\'exécution et casques de chantier sur parcelle.'],
+        ['IMG-20261217-WA0091.jpg', 'image', 'Villa Duplex R+2 Vue Nocturne (Rendu 3D)', 'Duplex & Villas', 'Perspective 3D nocturne de villa moderne avec éclairage architectural et toiture pergola.'],
+        ['IMG-20261217-WA0092.jpg', 'image', 'Terrassement & Nivellement par Chargeuse', 'Fondations & Terrassement', 'Décapage et mise à niveau de plateforme par engin lourd de terrassement.'],
+        ['IMG-20261217-WA0093.jpg', 'image', 'Immeuble Hôtel R+3 Façade Principale (3D)', 'Immeubles & R+', 'Modélisation 3D d\'hôtel R+3 avec parement bois/marbre et verrière verticale.'],
+        ['IMG-20261217-WA0094.jpg', 'image', 'Séjour Staff Circulaire & Baies Vitrées', 'Finitions & Design', 'Finitions de salon haut standing avec plafond staff circulaire, garde-corps et carrelage.'],
+        ['IMG-20261217-WA0095.jpg', 'image', 'Immeuble Hôtel R+3 Vue Latérale (3D)', 'Immeubles & R+', 'Perspective 3D latérale d\'immeuble R+3 avec balcons végétalisés et éclairage LED.'],
+        ['VID-20261217-WA0096.mp4', 'video', 'Réalisation Béton Imprimé au Moule (Vidéo)', 'VRD & Aménagements', 'Démonstration vidéo de mise en œuvre de dallage extérieur en béton imprimé façon pavés.'],
+        ['IMG-20261217-WA0097.jpg', 'image', 'Salon Design Marbre, Bois & Étagères LED', 'Finitions & Design', 'Aménagement mural sur-mesure avec marbre veiné, boiseries et éclairage indirect LED.'],
+        ['IMG-20261217-WA0098.jpg', 'image', 'Résidence Duplex R+1 Minie (Rendu 3D)', 'Duplex & Villas', 'Conception 3D de duplex R+1 contemporain avec parement marbre et cour pavée.'],
+        ['IMG-20261217-WA0099.jpg', 'image', 'Supervision Technique sur Chantier', 'Équipes sur Site', 'Échanges techniques entre l\'ingénieur en chef et l\'équipe d\'encadrement sur site.'],
+        ['IMG-20261217-WA0100.jpg', 'image', 'Duplex R+1 Contemporain Balcon Vitré (3D)', 'Duplex & Villas', 'Rendu 3D de villa duplex moderne avec garde-corps en verre et façade bicolore.'],
     ];
 }
 
