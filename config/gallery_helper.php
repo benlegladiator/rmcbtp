@@ -93,7 +93,7 @@ function getWorksiteGallery(PDO $pdo, array $featuredSeed = [], bool $onlyActive
     initWorksiteGalleryTable($pdo, $featuredSeed);
     $rows = [];
     try {
-        $sql = "SELECT * FROM worksite_gallery" . ($onlyActive ? " WHERE is_active = 1" : "") . " ORDER BY sort_order ASC, id DESC";
+        $sql = "SELECT * FROM worksite_gallery" . ($onlyActive ? " WHERE is_active = 1" : "") . " ORDER BY (image_url LIKE 'photo_btp/%') DESC, sort_order ASC, id DESC";
         $all = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
         foreach ($all as $row) {
             $clean = ltrim(preg_replace('/\?.*$/', '', (string)$row['image_url']), '/');

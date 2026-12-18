@@ -83,8 +83,8 @@ function initPageVisualsTable($pdo, $forceSync = false) {
                 'section_name' => "Section A : Hero Slider Principal",
                 'title' => "Slide 2 : Cadence Terrain & Gros Œuvre",
                 'description' => "Deuxième arrière-plan du carrousel de bienvenue.",
-                'image_url' => 'images/IMG-20261029-WA0099.jpg',
-                'default_url' => 'images/IMG-20261029-WA0099.jpg',
+                'image_url' => 'photo_btp/01_Post.jpg',
+                'default_url' => 'photo_btp/01_Post.jpg',
                 'focal_point' => 'center center',
                 'sort_order' => 20
             ],
@@ -273,8 +273,8 @@ function initPageVisualsTable($pdo, $forceSync = false) {
                 'section_name' => "Section C.1 : Comparateur Avant / Après Travaux",
                 'title' => "Visuel APRÈS : Rendu Final & Finitions Clés en Main",
                 'description' => "Image de l'ouvrage achevé avec finitions haut de gamme.",
-                'image_url' => 'images/IMG-20261029-WA0104.jpg',
-                'default_url' => 'images/IMG-20261029-WA0104.jpg',
+                'image_url' => 'photo_btp/IMG-20261217-WA0064.jpg',
+                'default_url' => 'photo_btp/IMG-20261217-WA0064.jpg',
                 'focal_point' => 'center center',
                 'sort_order' => 68
             ],
@@ -518,6 +518,12 @@ function initPageVisualsTable($pdo, $forceSync = false) {
                 }
             }
         } catch (Exception $eGal) {}
+
+        // Mise à niveau douce des visuels d'accueil remplacés par de meilleurs clichés (uniquement si l'ancien défaut est encore en place)
+        try {
+            $pdo->prepare("UPDATE page_visuals SET image_url = 'photo_btp/01_Post.jpg', default_url = 'photo_btp/01_Post.jpg' WHERE page_slug = 'home' AND section_key = 'hero_slide_2' AND image_url = 'images/IMG-20261029-WA0099.jpg'")->execute();
+            $pdo->prepare("UPDATE page_visuals SET image_url = 'photo_btp/IMG-20261217-WA0064.jpg', default_url = 'photo_btp/IMG-20261217-WA0064.jpg' WHERE page_slug = 'home' AND section_key = 'ba_after' AND image_url = 'images/IMG-20261029-WA0104.jpg'")->execute();
+        } catch (Exception $eUpd) {}
 
         $initialized = true;
     } catch (Exception $e) {

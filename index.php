@@ -29,7 +29,7 @@ $equipments = getSetting('stats_equipments', '48');
 // Visuels de repère configurables par section
 $homeVisuals = getPageVisuals($pdo, 'home');
 $hero1 = getVisualInfo($homeVisuals, 'hero_slide_1', 'images/_JMP6225.jpg', 'center center');
-$hero2 = getVisualInfo($homeVisuals, 'hero_slide_2', 'images/IMG-20261029-WA0099.jpg', 'center center');
+$hero2 = getVisualInfo($homeVisuals, 'hero_slide_2', 'photo_btp/01_Post.jpg', 'center center');
 $hero3 = getVisualInfo($homeVisuals, 'hero_slide_3', 'images/IMG-20261029-WA0098.jpg', 'center center');
 $ecoBtp = getVisualInfo($homeVisuals, 'ecosystem_btp', 'images/_JMP6225.jpg', 'center center');
 $ecoQuincaillerie = getVisualInfo($homeVisuals, 'ecosystem_quincaillerie', 'images/_JMP6308.jpg', 'center center');
@@ -37,7 +37,7 @@ $ecoDecor = getVisualInfo($homeVisuals, 'ecosystem_decor', 'images/_JMP6286.jpg'
 $aboutPhoto = getVisualInfo($homeVisuals, 'about_photo', 'images/about.jpg', 'center top');
 $dgPortrait = getVisualInfo($homeVisuals, 'dg_portrait', 'images/fondateurs/rodrigue-djomo.jpg', 'center top');
 $baBefore = getVisualInfo($homeVisuals, 'ba_before', 'images/IMG-20261015-WA0129.jpg', 'center center');
-$baAfter = getVisualInfo($homeVisuals, 'ba_after', 'images/IMG-20261029-WA0104.jpg', 'center center');
+$baAfter = getVisualInfo($homeVisuals, 'ba_after', 'photo_btp/IMG-20261217-WA0064.jpg', 'center center');
 $counterBg = getVisualInfo($homeVisuals, 'counter_bg', 'images/bg_2.jpg', 'center center');
 $ctaBg = getVisualInfo($homeVisuals, 'cta_bg', 'images/bg_1.jpg', 'center center');
 $showcase1 = getVisualInfo($homeVisuals, 'showcase_card_1', 'images/wa0062-framed-16x9.jpg', 'center center');
@@ -1263,10 +1263,10 @@ if (empty($siteWhatsApp)) $siteWhatsApp = '237697398455';
 			<?php 
 			$authenticServiceFallbacks = [
 				1 => 'images/IMG-20261015-WA0129.jpg',
-				2 => 'images/IMG-20261029-WA0125.jpg',
+				2 => 'photo_btp/IMG-20261217-WA0065.jpg',
 				3 => 'images/IMG-20261029-WA0105.jpg',
-				4 => 'images/IMG-20261029-WA0099.jpg',
-				5 => 'images/IMG-20261015-WA0054.jpg',
+				4 => 'photo_btp/IMG-20261217-WA0068.jpg',
+				5 => 'photo_btp/01_Post.jpg',
 				6 => 'images/IMG-20261029-WA0108.jpg',
 			];
 			$serviceIndex = 1;
